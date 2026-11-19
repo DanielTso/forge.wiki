@@ -10,6 +10,10 @@ Pick the type with `-t` / `--type` (default `go-cli`), or choose from the menu i
 | [`python`](#python) | A Python package with a command-line entry point. |
 | [`node`](#node) | A Node.js command-line tool or library (ES modules). |
 | [`rust`](#rust) | A Rust program with its logic in a library crate. |
+| [`typescript`](#typescript) | TypeScript on Node.js, for CLIs, APIs and libraries. |
+| [`deno`](#deno) | TypeScript with Deno, the all-in-one runtime. |
+| [`gleam`](#gleam) | Gleam, a friendly type-safe language that runs on the Erlang VM. |
+| [`zig`](#zig) | Zig, a fast systems language and a modern alternative to C. |
 | [`generic`](#generic) | Any language, or docs-only projects. |
 
 ## Files every type gets
@@ -276,6 +280,162 @@ my-rust
 
 **Common commands:** make test · make run · make check
 
+## typescript
+
+TypeScript on Node.js, for CLIs, APIs and libraries. `src/` holds the code and `test/` the tests; `tsc` compiles both into `dist/` and Node's built-in test runner runs them. Strict compiler settings catch mistakes early, and ESLint uses typescript-eslint. TypeScript is pinned to 6.x because TypeScript 7 removed `tsserver`, which code-intelligence tools (including Claude's language server) still need. Run `make install` first.
+
+```sh
+forge new my-typescript -t typescript
+```
+
+```text
+my-typescript
+├── .github
+│   ├── ISSUE_TEMPLATE
+│   │   └── bug_report.md
+│   ├── workflows
+│   │   └── ci.yml
+│   ├── dependabot.yml
+│   └── pull_request_template.md
+├── docs
+│   ├── README.md
+│   └── architecture.md
+├── src
+│   ├── cli.ts
+│   └── index.ts
+├── test
+│   └── index.test.ts
+├── .editorconfig
+├── .gitignore
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── LICENSE
+├── Makefile
+├── README.md
+├── eslint.config.js
+├── package.json
+└── tsconfig.json
+
+7 directories, 19 files
+```
+
+**Common commands:** make install · make test · make check · make run
+
+## deno
+
+TypeScript with Deno, the all-in-one runtime. No config to maintain: Deno has its own formatter, linter, type checker and test runner (`make check` runs all four). `main.ts` is the entry point and `src/` holds the code, with `*_test.ts` files beside it. `make build` compiles a single standalone binary.
+
+```sh
+forge new my-deno -t deno
+```
+
+```text
+my-deno
+├── .github
+│   ├── ISSUE_TEMPLATE
+│   │   └── bug_report.md
+│   ├── workflows
+│   │   └── ci.yml
+│   ├── dependabot.yml
+│   └── pull_request_template.md
+├── docs
+│   ├── README.md
+│   └── architecture.md
+├── src
+│   ├── greet.ts
+│   └── greet_test.ts
+├── .editorconfig
+├── .gitignore
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── LICENSE
+├── Makefile
+├── README.md
+├── deno.json
+├── main.ts
+└── main_test.ts
+
+6 directories, 18 files
+```
+
+**Common commands:** make run · make test · make check · make build
+
+## gleam
+
+Gleam, a friendly type-safe language that runs on the Erlang VM. `src/<name>.gleam` holds the code, and tests in `test/` use gleeunit (public functions ending in `_test`). The formatter is part of the compiler, and dependencies come from Hex. Needs Gleam and Erlang/OTP installed.
+
+```sh
+forge new my-gleam -t gleam
+```
+
+```text
+my-gleam
+├── .github
+│   ├── ISSUE_TEMPLATE
+│   │   └── bug_report.md
+│   ├── workflows
+│   │   └── ci.yml
+│   ├── dependabot.yml
+│   └── pull_request_template.md
+├── docs
+│   ├── README.md
+│   └── architecture.md
+├── src
+│   └── my_gleam.gleam
+├── test
+│   └── my_gleam_test.gleam
+├── .editorconfig
+├── .gitignore
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── LICENSE
+├── Makefile
+├── README.md
+└── gleam.toml
+
+7 directories, 16 files
+```
+
+**Common commands:** make run · make test · make check
+
+## zig
+
+Zig, a fast systems language and a modern alternative to C. `src/root.zig` is the library (with its tests inline) and `src/main.zig` is the program. `build.zig` defines `zig build`, `zig build run` and `zig build test`. `build.zig.zon` holds the package name and a generated fingerprint that Zig requires. Targets Zig 0.17.1; Zig is pre-1.0, so expect template updates as it changes.
+
+```sh
+forge new my-zig -t zig
+```
+
+```text
+my-zig
+├── .github
+│   ├── ISSUE_TEMPLATE
+│   │   └── bug_report.md
+│   ├── workflows
+│   │   └── ci.yml
+│   ├── dependabot.yml
+│   └── pull_request_template.md
+├── docs
+│   ├── README.md
+│   └── architecture.md
+├── src
+│   ├── main.zig
+│   └── root.zig
+├── .editorconfig
+├── .gitignore
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── LICENSE
+├── Makefile
+├── README.md
+├── build.zig
+└── build.zig.zon
+
+6 directories, 17 files
+```
+
+**Common commands:** make run · make test · make check · make build
+
 ## generic
 
 Any language, or docs-only projects. Only the shared, language-neutral files. Use it for documentation repos, or languages forge has no template for yet.
@@ -306,4 +466,4 @@ my-generic
 
 **Common commands:** (no Makefile)
 
-To add a Dockerfile to `go-cli`, `python`, `node` or `rust` projects: `forge add dockerfile`. See [Adding Components](Adding-Components).
+To add a Dockerfile to `go-cli`, `python`, `node`, `typescript`, `deno` or `rust` projects: `forge add dockerfile`. See [Adding Components](Adding-Components).

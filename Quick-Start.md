@@ -13,6 +13,10 @@ go-lib      Go library with examples and CI
 python      Python package (src layout, pyproject.toml, pytest, ruff, mypy, CI)
 node        Node.js CLI/library (ESM, node:test, ESLint, CI)
 rust        Rust binary + library crate (cargo, rustfmt, clippy, CI)
+typescript  TypeScript on Node (strict tsconfig, node:test, typescript-eslint, CI)
+deno        Deno + TypeScript (built-in fmt, lint, check and test; no config)
+gleam       Gleam on the Erlang VM (gleeunit tests, formatter, CI)
+zig         Zig 0.17 executable + library module (zig build, tests, fmt, CI)
 generic     Language-agnostic project: README, LICENSE, docs/, contributing guides
 
 Licenses: Apache-2.0, BSD-3-Clause, MIT, none

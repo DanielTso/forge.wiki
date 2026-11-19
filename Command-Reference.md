@@ -1,6 +1,6 @@
 # Command Reference
 
-Output of each command's `--help`, from forge v0.1.3.
+Output of each command's `--help`, from forge v0.2.0.
 
 ## `forge `
 
@@ -59,7 +59,7 @@ Flags:
   -m, --module string        Go module path (default: the project name)
       --no-git               do not run git init
   -o, --output string        parent directory in which to create the project (default ".")
-  -t, --type string          project type (go-cli, go-service, go-lib, python, node, rust, generic) (default "go-cli")
+  -t, --type string          project type (go-cli, go-service, go-lib, python, node, rust, typescript, deno, gleam, zig, generic) (default "go-cli")
   -y, --yes                  never prompt; use flags and defaults
 ```
 
@@ -91,7 +91,7 @@ Flags:
   -m, --module string        Go module path (default: the project name)
       --name string          project name (default: current directory name)
       --no-git               do not run git init
-  -t, --type string          project type (go-cli, go-service, go-lib, python, node, rust, generic) (default "go-cli")
+  -t, --type string          project type (go-cli, go-service, go-lib, python, node, rust, typescript, deno, gleam, zig, generic) (default "go-cli")
   -y, --yes                  never prompt; use flags and defaults
 ```
 

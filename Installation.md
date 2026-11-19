@@ -52,7 +52,11 @@ forge itself needs nothing else. To *run* the projects it creates you need that 
 | `go-cli`, `go-service`, `go-lib` | Go; optionally [golangci-lint](https://golangci-lint.run) for `make lint` |
 | `python` | Python 3.10+ (the Makefile creates a private `.venv`) |
 | `node` | Node.js 20+ |
+| `typescript` | Node.js 22+ |
+| `deno` | [Deno](https://deno.com) 2.x |
 | `rust` | Rust via [rustup](https://rustup.rs) |
+| `gleam` | [Gleam](https://gleam.run) and Erlang/OTP |
+| `zig` | [Zig](https://ziglang.org) 0.17.1 |
 | Any `Dockerfile` | Docker |
 
 Next: [Quick Start](Quick-Start)

@@ -32,6 +32,10 @@ forge looks at the folder to work out the language:
 | `pyproject.toml` | `python` (name read from `[project]`) |
 | `package.json` | `node` (name read from `"name"`) |
 | `Cargo.toml` | `rust` (name read from `[package]`) |
+| `deno.json` | `deno` |
+| `gleam.toml` | `gleam` (name read from the top-level `name`) |
+| `build.zig` | `zig` (name read from `build.zig.zon`) |
+| `package.json` and `tsconfig.json` | `typescript` (name read from `"name"`) |
 | none of these | `generic` |
 
 So `forge add ci` gives a Python project a workflow that runs ruff, mypy and pytest, and a Rust project one that runs rustfmt, clippy and cargo test. Override detection with `--type`, and the name with `--name`.
@@ -58,4 +62,4 @@ $ forge add dependabot github                # keep deps current + issue/PR temp
 
 - **Nothing is overwritten** unless you pass `--force`. If even one file already exists, forge writes nothing and lists the conflicts.
 - **All-or-nothing:** a typo in any component name (`forge add docs nope`) aborts before anything is written.
-- **Some pieces don't fit some types:** `dockerfile` is refused for libraries and `generic` projects; `ci` needs a language.
+- **Some pieces don't fit some types:** `dockerfile` is refused for libraries, `gleam`, `zig` and `generic` projects; `ci` needs a language.

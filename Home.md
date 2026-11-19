@@ -15,7 +15,7 @@ ok   github.com/you/todo-app/internal/app   coverage: 100.0% of statements
 |---|---|
 | Install forge | [Installation](Installation) |
 | Make your first project in 5 minutes | [Quick Start](Quick-Start) |
-| Choose between Go, Python, Node, Rust… | [Project Types](Project-Types) |
+| Choose between Go, Python, TypeScript, Deno, Rust, Gleam, Zig… | [Project Types](Project-Types) |
 | Add CI, Docker or a license to an existing project | [Adding Components](Adding-Components) |
 | Build with Claude or another AI assistant | [Using forge with AI](Using-forge-with-AI) |
 | Look up a flag | [Command Reference](Command-Reference) |
