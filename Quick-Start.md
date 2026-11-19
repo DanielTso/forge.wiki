@@ -1,0 +1,127 @@
+# Quick Start
+
+This walkthrough builds a small to-do app skeleton. Every block of output below was recorded from a real run.
+
+## 1. See what you can make
+
+```console
+$ forge list
+TYPE        DESCRIPTION
+go-cli      Go command-line application (cmd/, internal/, Makefile, CI)
+go-service  Go HTTP service with health check, graceful shutdown, Dockerfile
+go-lib      Go library with examples and CI
+python      Python package (src layout, pyproject.toml, pytest, ruff, mypy, CI)
+node        Node.js CLI/library (ESM, node:test, ESLint, CI)
+rust        Rust binary + library crate (cargo, rustfmt, clippy, CI)
+generic     Language-agnostic project: README, LICENSE, docs/, contributing guides
+
+Licenses: Apache-2.0, BSD-3-Clause, MIT, none
+```
+
+## 2. Preview first (optional)
+
+`--dry-run` shows what would be created without writing anything:
+
+```console
+$ forge new todo-app --dry-run
+Would create go-cli project "todo-app" in ./todo-app:
+  .editorconfig
+  .github/ISSUE_TEMPLATE/bug_report.md
+  .github/dependabot.yml
+  ...
+```
+
+## 3. Create it
+
+Run `forge new` with no arguments and answer the questions. Press <kbd>Enter</kbd> to accept the default shown in `[brackets]`.
+
+```console
+$ forge new
+Let's set up your project (press Enter to accept the default).
+Project name: todo-app
+Project type:
+  1) go-cli      Go command-line application (cmd/, internal/, Makefile, CI)
+  2) go-service  Go HTTP service with health check, graceful shutdown, Dockerfile
+  ...
+Choose [1]: 1
+Description: A tiny to-do list app
+Go module path [todo-app]: github.com/you/todo-app
+Author [Your Name]:
+License (Apache-2.0, BSD-3-Clause, MIT, none) [MIT]:
+
+Created go-cli project "todo-app" in ./todo-app
+  ...
+Initialized a git repository (branch: main).
+
+Next steps:
+  cd todo-app
+  make test
+  make run
+```
+
+Prefer one line? This does the same with defaults:
+
+```sh
+forge new todo-app -d "A tiny to-do list app" -m github.com/you/todo-app
+```
+
+## 4. Look around
+
+```text
+todo-app
+├── .github
+│   ├── ISSUE_TEMPLATE
+│   │   └── bug_report.md
+│   ├── workflows
+│   │   └── ci.yml
+│   ├── dependabot.yml
+│   └── pull_request_template.md
+├── cmd
+│   └── todo-app
+│       └── main.go
+├── docs
+│   ├── README.md
+│   └── architecture.md
+├── internal
+│   └── app
+│       ├── app.go
+│       └── app_test.go
+├── .editorconfig
+├── .gitignore
+├── .golangci.yml
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── LICENSE
+├── Makefile
+├── README.md
+└── go.mod
+
+9 directories, 18 files
+```
+
+The file you'll edit first is `internal/app/app.go`. The rest is scaffolding that keeps the project healthy; see [Project Types](Project-Types) for what each file does.
+
+## 5. Run it
+
+```console
+$ cd todo-app
+$ make test
+go test -race -cover ./...
+ok   github.com/you/todo-app/internal/app   1.023s   coverage: 100.0% of statements
+$ make run
+Hello from todo-app!
+$ make help        # lists every shortcut
+```
+
+## 6. Publish it (optional)
+
+forge already ran `git init`. To put the project on GitHub with the [GitHub CLI](https://cli.github.com):
+
+```sh
+git add -A && git commit -m "Initial scaffold from forge"
+gh repo create todo-app --public --source . --push
+```
+
+The included CI workflow runs your tests on GitHub straight away.
+
+Next: [Adding Components](Adding-Components) · [Using forge with AI](Using-forge-with-AI)

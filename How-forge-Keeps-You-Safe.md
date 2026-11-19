@@ -1,0 +1,19 @@
+# How forge Keeps You Safe
+
+forge is designed so it's hard to lose work.
+
+| Guarantee | Details |
+|---|---|
+| **Never overwrites** | If any file it wants to write already exists, `new`, `init` and `add` stop **before writing anything** and list the conflicts. Use `--force` only when you mean it. |
+| **Preview everything** | `--dry-run` prints the full plan and marks files that already exist. |
+| **No half-finished results** | Inputs are all checked first (name, type, license, component names), so a typo never leaves half a project behind. |
+| **Careful with git** | `git init` runs only for a folder that isn't already inside a git repository, and never commits for you. Skip it with `--no-git`. |
+| **Works offline** | All templates are built into the program. forge never downloads anything or sends anything anywhere. |
+| **Safe names** | Project names can't contain `/` or start with `.`, so a project can't be written outside its folder. |
+
+## What the generated projects do for safety
+
+- `.gitignore` excludes `.env` files and secrets, plus WSL/Windows `:Zone.Identifier` files.
+- Dockerfiles run as a **non-root** user, and the Go service shuts down cleanly on SIGTERM.
+- CI workflows run with read-only repository permissions (`contents: read`).
+- Dependabot keeps dependencies patched.
