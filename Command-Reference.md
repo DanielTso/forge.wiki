@@ -1,6 +1,6 @@
 # Command Reference
 
-Output of each command's `--help`, from forge v0.2.0.
+Output of each command's `--help`, from forge v0.3.0.
 
 ## `forge `
 
@@ -21,6 +21,7 @@ Available Commands:
   init        Scaffold a project in the current directory
   list        List available project types and licenses
   new         Create a new project in a new directory
+  upgrade     Update an existing project's GitHub Actions to forge's current versions
 
 Flags:
   -h, --help      help for forge
@@ -122,6 +123,29 @@ Flags:
   -m, --module string    Go module path (default: read from go.mod)
       --name string      project name (default: detected, else the directory name)
   -t, --type string      project type (default: detected from the directory)
+```
+
+## `forge upgrade`
+
+```text
+Update the GitHub Actions pinned in the current project's .github/workflows/ to the
+versions forge's templates use today (for example actions/checkout@v4 -> @v7).
+
+Only the version on each "uses:" line changes; the rest of every workflow stays as you
+wrote it. A pin that is already as new or newer is left alone, and pins to a commit SHA
+or a branch are never touched. It also points out missing pieces you can add with
+"forge add" (such as Dependabot, which keeps these versions current from then on).
+
+Usage:
+  forge upgrade [flags]
+
+Examples:
+  forge upgrade --dry-run   # show what would change
+  forge upgrade
+
+Flags:
+      --dry-run   show what would change without writing anything
+  -h, --help      help for upgrade
 ```
 
 ## `forge list`

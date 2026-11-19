@@ -5,6 +5,7 @@
 - [Quick Start](Quick-Start)
 - [Project Types](Project-Types)
 - [Adding Components](Adding-Components)
+- [Upgrading Projects](Upgrading-Projects)
 - [Interactive Mode](Interactive-Mode)
 - [Command Reference](Command-Reference)
 
