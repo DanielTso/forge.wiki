@@ -11,7 +11,16 @@ forge --version
 
 `go install` puts the program in `~/go/bin` (Windows: `%USERPROFILE%\go\bin`). If your shell says `forge: command not found`, add that folder to your `PATH`, or open a new terminal.
 
-## Option 2: download a ready-made binary (no Go needed)
+## Option 2: Homebrew (macOS or Linux)
+
+```sh
+brew tap DanielTso/forge https://github.com/DanielTso/forge
+brew install --cask DanielTso/forge/forge
+```
+
+Update later with `brew upgrade --cask DanielTso/forge/forge`.
+
+## Option 3: download a ready-made binary (no Go needed)
 
 1. Open the [latest release](https://github.com/DanielTso/forge/releases/latest).
 2. Download the file for your system:
@@ -54,6 +63,8 @@ forge itself needs nothing else. To *run* the projects it creates you need that 
 | `node` | Node.js 20+ |
 | `typescript` | Node.js 22+ |
 | `deno` | [Deno](https://deno.com) 2.x |
+| `bun` | [Bun](https://bun.sh) 1.4 |
+| `java` | a JDK 25 (e.g. [Temurin](https://adoptium.net)) and [Maven](https://maven.apache.org) |
 | `rust` | Rust via [rustup](https://rustup.rs) |
 | `gleam` | [Gleam](https://gleam.run) and Erlang/OTP |
 | `zig` | [Zig](https://ziglang.org) 0.17.1 |

@@ -31,6 +31,22 @@ Updated 2 action pin(s):
 It works on **any** project with `.github/workflows/`, whether or not forge made it. Run it twice and the
 second run reports *up to date*.
 
+## Tool versions
+
+Some actions take a tool version in their `with:` block. `forge upgrade` treats them by how safe the update is:
+
+| Setting | What upgrade does |
+|---|---|
+| `gleam-version` (erlef/setup-beam) | Updates it within the same major version (1.x), which Gleam keeps compatible |
+| `otp-version` (erlef/setup-beam) | Reports the newer version only |
+| `version` (mlugg/setup-zig) | Reports the newer version only: Zig's standard library changes every release |
+| `java-version` (actions/setup-java) | Reports the newer version only |
+
+```console
+Newer versions available (not changed):
+  .github/workflows/ci.yml:12  mlugg/setup-zig version 0.16.0 -> 0.17.1 is available; update it by hand (it can need code changes)
+```
+
 ## Keeping current afterwards
 
 If the project has no `.github/dependabot.yml`, `forge upgrade` suggests `forge add dependabot`. Dependabot then

@@ -17,6 +17,8 @@ typescript  TypeScript on Node (strict tsconfig, node:test, typescript-eslint, C
 deno        Deno + TypeScript (built-in fmt, lint, check and test; no config)
 gleam       Gleam on the Erlang VM (gleeunit tests, formatter, CI)
 zig         Zig 0.17 executable + library module (zig build, tests, fmt, CI)
+bun         Bun + TypeScript (bun:test, built-in type-check, single-binary build)
+java        Java 25 with Maven (JUnit 6, runnable jar, CI)
 generic     Language-agnostic project: README, LICENSE, docs/, contributing guides
 
 Licenses: Apache-2.0, BSD-3-Clause, MIT, none

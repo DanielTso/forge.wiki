@@ -33,6 +33,8 @@ forge looks at the folder to work out the language:
 | `package.json` | `node` (name read from `"name"`) |
 | `Cargo.toml` | `rust` (name read from `[package]`) |
 | `deno.json` | `deno` |
+| `bun.lock`, `bunfig.toml`, or `"packageManager": "bun@…"` in package.json | `bun` |
+| `pom.xml` | `java` |
 | `gleam.toml` | `gleam` (name read from the top-level `name`) |
 | `build.zig` | `zig` (name read from `build.zig.zon`) |
 | `package.json` and `tsconfig.json` | `typescript` (name read from `"name"`) |

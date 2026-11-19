@@ -12,6 +12,8 @@ Pick the type with `-t` / `--type` (default `go-cli`), or choose from the menu i
 | [`rust`](#rust) | A Rust program with its logic in a library crate. |
 | [`typescript`](#typescript) | TypeScript on Node.js, for CLIs, APIs and libraries. |
 | [`deno`](#deno) | TypeScript with Deno, the all-in-one runtime. |
+| [`bun`](#bun) | TypeScript with Bun, the fast all-in-one runtime. |
+| [`java`](#java) | Java 25 with Maven. |
 | [`gleam`](#gleam) | Gleam, a friendly type-safe language that runs on the Erlang VM. |
 | [`zig`](#zig) | Zig, a fast systems language and a modern alternative to C. |
 | [`generic`](#generic) | Any language, or docs-only projects. |
@@ -360,6 +362,94 @@ my-deno
 
 **Common commands:** make run · make test · make check · make build
 
+## bun
+
+TypeScript with Bun, the fast all-in-one runtime. Bun runs TypeScript directly, so there is no build step: `src/cli.ts` is the program and `src/index.ts` the library, with `bun:test` tests beside them. Type-checking is built in (`bun check`), and `make build` compiles a single standalone binary. The Bun version is pinned in `package.json` (`packageManager`), which CI installs.
+
+```sh
+forge new my-bun -t bun
+```
+
+```text
+my-bun
+├── .github
+│   ├── ISSUE_TEMPLATE
+│   │   └── bug_report.md
+│   ├── workflows
+│   │   └── ci.yml
+│   ├── dependabot.yml
+│   └── pull_request_template.md
+├── docs
+│   ├── README.md
+│   └── architecture.md
+├── src
+│   ├── cli.ts
+│   ├── index.test.ts
+│   └── index.ts
+├── .editorconfig
+├── .gitignore
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── LICENSE
+├── Makefile
+├── README.md
+├── package.json
+└── tsconfig.json
+
+6 directories, 18 files
+```
+
+**Common commands:** make install · make test · make check · make run · make build
+
+## java
+
+Java 25 with Maven. `App.java` holds the program and JUnit 6 tests live under `src/test/java`. `make run` builds a runnable jar. The Java package comes from the module path: `-m github.com/<user>/<repo>` gives `io.github.<user>.<name>`, otherwise `com.example.<name>`.
+
+```sh
+forge new my-java -t java
+```
+
+```text
+my-java
+├── .github
+│   ├── ISSUE_TEMPLATE
+│   │   └── bug_report.md
+│   ├── workflows
+│   │   └── ci.yml
+│   ├── dependabot.yml
+│   └── pull_request_template.md
+├── docs
+│   ├── README.md
+│   └── architecture.md
+├── src
+│   ├── main
+│   │   └── java
+│   │       └── io
+│   │           └── github
+│   │               └── you
+│   │                   └── myjava
+│   │                       └── App.java
+│   └── test
+│       └── java
+│           └── io
+│               └── github
+│                   └── you
+│                       └── myjava
+│                           └── AppTest.java
+├── .editorconfig
+├── .gitignore
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── LICENSE
+├── Makefile
+├── README.md
+└── pom.xml
+
+18 directories, 16 files
+```
+
+**Common commands:** make test · make check · make run
+
 ## gleam
 
 Gleam, a friendly type-safe language that runs on the Erlang VM. `src/<name>.gleam` holds the code, and tests in `test/` use gleeunit (public functions ending in `_test`). The formatter is part of the compiler, and dependencies come from Hex. Needs Gleam and Erlang/OTP installed.
@@ -466,4 +556,4 @@ my-generic
 
 **Common commands:** (no Makefile)
 
-To add a Dockerfile to `go-cli`, `python`, `node`, `typescript`, `deno` or `rust` projects: `forge add dockerfile`. See [Adding Components](Adding-Components).
+To add a Dockerfile to `go-cli`, `python`, `node`, `typescript`, `deno`, `bun`, `java` or `rust` projects: `forge add dockerfile`. See [Adding Components](Adding-Components).

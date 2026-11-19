@@ -1,6 +1,6 @@
 # Command Reference
 
-Output of each command's `--help`, from forge v0.3.0.
+Output of each command's `--help`, from forge v0.4.0.
 
 ## `forge `
 
@@ -21,7 +21,7 @@ Available Commands:
   init        Scaffold a project in the current directory
   list        List available project types and licenses
   new         Create a new project in a new directory
-  upgrade     Update an existing project's GitHub Actions to forge's current versions
+  upgrade     Update an existing project's GitHub Actions (and safe tool versions) to forge's current ones
 
 Flags:
   -h, --help      help for forge
@@ -60,7 +60,7 @@ Flags:
   -m, --module string        Go module path (default: the project name)
       --no-git               do not run git init
   -o, --output string        parent directory in which to create the project (default ".")
-  -t, --type string          project type (go-cli, go-service, go-lib, python, node, rust, typescript, deno, gleam, zig, generic) (default "go-cli")
+  -t, --type string          project type (go-cli, go-service, go-lib, python, node, rust, typescript, deno, gleam, zig, bun, java, generic) (default "go-cli")
   -y, --yes                  never prompt; use flags and defaults
 ```
 
@@ -92,7 +92,7 @@ Flags:
   -m, --module string        Go module path (default: the project name)
       --name string          project name (default: current directory name)
       --no-git               do not run git init
-  -t, --type string          project type (go-cli, go-service, go-lib, python, node, rust, typescript, deno, gleam, zig, generic) (default "go-cli")
+  -t, --type string          project type (go-cli, go-service, go-lib, python, node, rust, typescript, deno, gleam, zig, bun, java, generic) (default "go-cli")
   -y, --yes                  never prompt; use flags and defaults
 ```
 
@@ -133,7 +133,10 @@ versions forge's templates use today (for example actions/checkout@v4 -> @v7).
 
 Only the version on each "uses:" line changes; the rest of every workflow stays as you
 wrote it. A pin that is already as new or newer is left alone, and pins to a commit SHA
-or a branch are never touched. It also points out missing pieces you can add with
+or a branch are never touched. Tool versions set for an action are updated when the
+update is compatible (gleam-version within 1.x); otherwise (Zig, Erlang/OTP, Java)
+upgrade only reports the newer version, since moving to it can need code changes.
+It also points out missing pieces you can add with
 "forge add" (such as Dependabot, which keeps these versions current from then on).
 
 Usage:
