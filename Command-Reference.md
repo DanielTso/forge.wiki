@@ -1,6 +1,6 @@
 # Command Reference
 
-Output of each command's `--help`, from forge v0.4.0.
+Output of each command's `--help`, from forge v0.4.1.
 
 ## `forge `
 
