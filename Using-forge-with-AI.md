@@ -2,10 +2,39 @@
 
 AI assistants write better code into a good structure. Without one, an AI invents a new layout every time, skips tests, and nothing catches it when a change breaks something. Starting with forge gives the AI:
 
-- **A known layout** to follow, described in `docs/architecture.md`.
+- **A known layout** to follow, described in `docs/architecture.md` and `AGENTS.md`.
 - **A working test to copy**, so new code comes with tests in the same style.
 - **One command to check everything**, `make check`, which the AI can run after each change.
 - **CI on GitHub** as a safety net for anything that slips through.
+
+## Generate `AGENTS.md` for an existing project
+
+Run `forge add agents` inside any project to write a language-tailored `AGENTS.md` (covering exact build, test, lint, and format commands plus project layout) for AI assistants such as Claude Code, Cursor, Antigravity, Codex, and Copilot.
+
+## Run as an MCP server (`forge mcp`)
+
+`forge mcp` runs `forge` as a zero-dependency stdio [Model Context Protocol](https://modelcontextprotocol.io) server (JSON-RPC 2.0) exposing five native tools:
+
+| Tool | What it does |
+|---|---|
+| `list_types` | Lists all 17 project types, descriptions, and supported licenses |
+| `doctor` | Audits a project directory for missing components and outdated CI/Docker pins |
+| `new_project` | Scaffolds a new project with the same validation and safety checks as `forge new` |
+| `add_components` | Adds components (e.g. `ci`, `dockerfile`, `agents`) to an existing directory |
+| `upgrade` | Checks or upgrades GitHub Actions, workflow tool versions, and Dockerfile base images |
+
+Add it to your MCP client configuration (Claude Code, Cursor, Antigravity, Codex):
+
+```json
+{
+  "mcpServers": {
+    "forge": {
+      "command": "forge",
+      "args": ["mcp"]
+    }
+  }
+}
+```
 
 ## Prompts you can paste into Claude Code
 
@@ -32,4 +61,4 @@ Replace the words in CAPITALS.
 - **Keep `make check` green.** Ask the AI to run it after every change; it's the fastest way to catch a broken edit.
 - **Let CI be the referee.** If CI fails on GitHub, paste the failing log into the chat and ask for a fix.
 - **Read the Dependabot PRs.** Each one updates a single dependency; if CI passes on the PR, it's usually safe to merge.
-- **Use `--dry-run`** whenever you're unsure what a forge command will do.
+- **Use `--dry-run`** whenever you're unsure what a forge command will do, or run **`forge doctor --json`** for a structured audit of a repo.

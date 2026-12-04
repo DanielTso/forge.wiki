@@ -1,6 +1,6 @@
 # Project Types
 
-Pick the type with `-t` / `--type` (default `go-cli`), or choose from the menu in `forge new`.
+forge v0.8.0 supports 17 project types. Pick the type with `-t` / `--type` (default `go-cli`), choose from the menu in `forge new`, or run `forge new --guide` to pick by goal.
 
 | Type | Best for |
 |---|---|
@@ -16,6 +16,10 @@ Pick the type with `-t` / `--type` (default `go-cli`), or choose from the menu i
 | [`java`](#java) | Java 25 with Maven. |
 | [`gleam`](#gleam) | Gleam, a friendly type-safe language that runs on the Erlang VM. |
 | [`zig`](#zig) | Zig, a fast systems language and a modern alternative to C. |
+| [`shell`](#shell) | A POSIX/Bash command-line script with tests and linting. |
+| [`elixir`](#elixir) | An Elixir Mix project with ExUnit tests. |
+| [`csharp`](#csharp) | A .NET 9 C# project with xUnit tests. |
+| [`cpp`](#cpp) | A C++20 CMake project with CTest and clang-format. |
 | [`generic`](#generic) | Any language, or docs-only projects. |
 
 ## Files every type gets
@@ -526,6 +530,171 @@ my-zig
 
 **Common commands:** make run · make test · make check · make build
 
+## shell
+
+A POSIX/Bash command-line script with tests and linting. `bin/<name>` is the CLI script (`set -euo pipefail`); `tests/<name>.bats` runs automated Bats tests. Includes `.shellcheckrc` for ShellCheck and `shfmt` formatting rules.
+
+```sh
+forge new my-shell -t shell
+```
+
+```text
+my-shell
+├── .github
+│   ├── ISSUE_TEMPLATE
+│   │   └── bug_report.md
+│   ├── workflows
+│   │   └── ci.yml
+│   ├── dependabot.yml
+│   └── pull_request_template.md
+├── bin
+│   └── my-shell
+├── docs
+│   ├── README.md
+│   └── architecture.md
+├── tests
+│   └── my-shell.bats
+├── .editorconfig
+├── .gitignore
+├── .shellcheckrc
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── LICENSE
+├── Makefile
+└── README.md
+
+7 directories, 16 files
+```
+
+**Common commands:** make run · make test · make lint · make fmt · make check
+
+## elixir
+
+An Elixir Mix project with ExUnit tests. `lib/<snake>.ex` defines the `<Pascal>` module and `test/<snake>_test.exs` runs ExUnit tests. `mix format` checks formatting, and CI runs via `erlef/setup-beam`.
+
+```sh
+forge new my-elixir -t elixir
+```
+
+```text
+my-elixir
+├── .github
+│   ├── ISSUE_TEMPLATE
+│   │   └── bug_report.md
+│   ├── workflows
+│   │   └── ci.yml
+│   ├── dependabot.yml
+│   └── pull_request_template.md
+├── docs
+│   ├── README.md
+│   └── architecture.md
+├── lib
+│   └── my_elixir.ex
+├── test
+│   ├── my_elixir_test.exs
+│   └── test_helper.exs
+├── .editorconfig
+├── .formatter.exs
+├── .gitignore
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── LICENSE
+├── Makefile
+├── README.md
+└── mix.exs
+
+7 directories, 18 files
+```
+
+**Common commands:** make run · make test · make fmt · make check
+
+## csharp
+
+A .NET 9 C# project with xUnit tests. `src/<Pascal>/` holds `Program.cs` and `Greeter.cs`, `tests/<Pascal>.Tests/` runs xUnit tests, and `<Pascal>.sln` ties the solution together. Includes NuGet Dependabot and `dotnet format`.
+
+```sh
+forge new my-csharp -t csharp
+```
+
+```text
+my-csharp
+├── .github
+│   ├── ISSUE_TEMPLATE
+│   │   └── bug_report.md
+│   ├── workflows
+│   │   └── ci.yml
+│   ├── dependabot.yml
+│   └── pull_request_template.md
+├── docs
+│   ├── README.md
+│   └── architecture.md
+├── src
+│   └── MyCsharp
+│       ├── Greeter.cs
+│       ├── MyCsharp.csproj
+│       └── Program.cs
+├── tests
+│   └── MyCsharp.Tests
+│       ├── GreeterTests.cs
+│       └── MyCsharp.Tests.csproj
+├── .editorconfig
+├── .gitignore
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── LICENSE
+├── Makefile
+├── MyCsharp.sln
+└── README.md
+
+9 directories, 19 files
+```
+
+**Common commands:** make build · make run · make test · make fmt · make check
+
+## cpp
+
+A C++20 CMake project with CTest and clang-format. `include/<snake>/greeter.hpp` and `src/` hold the library and executable, `tests/greeter_test.cpp` runs via CTest, and `CMakePresets.json` configures the `default` preset.
+
+```sh
+forge new my-cpp -t cpp
+```
+
+```text
+my-cpp
+├── .github
+│   ├── ISSUE_TEMPLATE
+│   │   └── bug_report.md
+│   ├── workflows
+│   │   └── ci.yml
+│   ├── dependabot.yml
+│   └── pull_request_template.md
+├── docs
+│   ├── README.md
+│   └── architecture.md
+├── include
+│   └── my_cpp
+│       └── greeter.hpp
+├── src
+│   ├── greeter.cpp
+│   └── main.cpp
+├── tests
+│   └── greeter_test.cpp
+├── .clang-format
+├── .editorconfig
+├── .gitignore
+├── CHANGELOG.md
+├── CMakeLists.txt
+├── CMakePresets.json
+├── CONTRIBUTING.md
+├── LICENSE
+├── Makefile
+└── README.md
+
+9 directories, 20 files
+```
+
+**Common commands:** make build · make run · make test · make fmt · make check
+
 ## generic
 
 Any language, or docs-only projects. Only the shared, language-neutral files. Use it for documentation repos, or languages forge has no template for yet.
@@ -556,4 +725,4 @@ my-generic
 
 **Common commands:** (no Makefile)
 
-To add a Dockerfile to `go-cli`, `python`, `node`, `typescript`, `deno`, `bun`, `java` or `rust` projects: `forge add dockerfile`. See [Adding Components](Adding-Components).
+To add a Dockerfile to `go-cli`, `python`, `node`, `typescript`, `deno`, `bun`, `java`, `rust`, `shell`, `csharp` or `cpp` projects: `forge add dockerfile` (`go-service` already includes one). See [Adding Components](Adding-Components).

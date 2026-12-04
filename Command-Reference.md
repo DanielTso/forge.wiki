@@ -1,6 +1,6 @@
 # Command Reference
 
-Output of each command's `--help`, from forge v0.4.1.
+Output of each command's `--help`, from forge v0.8.0 (17 project types, 13 components).
 
 ## `forge `
 
@@ -17,11 +17,13 @@ Usage:
 Available Commands:
   add         Add standard pieces (CI, Dockerfile, ...) to an existing project
   completion  Generate the autocompletion script for the specified shell
+  doctor      Audit the current project for missing components and outdated versions
   help        Help about any command
   init        Scaffold a project in the current directory
   list        List available project types and licenses
+  mcp         Run forge as an MCP (Model Context Protocol) stdio server
   new         Create a new project in a new directory
-  upgrade     Update an existing project's GitHub Actions (and safe tool versions) to forge's current ones
+  upgrade     Update an existing project's GitHub Actions, safe tool versions, and Dockerfile base images
 
 Flags:
   -h, --help      help for forge
@@ -36,14 +38,16 @@ Use "forge [command] --help" for more information about a command.
 Create a new project named <name> in ./<name> (or under --output).
 
 Run "forge new" with no arguments in a terminal to be prompted for each option;
-pass --interactive to be prompted for whatever flags you left out, or --yes to
-never be prompted.
+pass --guide for a beginner-friendly goal-based wizard with a tour of the
+created files, --interactive to be prompted for whatever flags you left out,
+or --yes to never be prompted.
 
 Usage:
   forge new <name> [flags]
 
 Examples:
   forge new                       # interactive
+  forge new --guide               # goal-based wizard + file tour
   forge new my-tool
   forge new my-api --type go-service --module github.com/me/my-api
   forge new my-lib -t go-lib -l Apache-2.0 --dry-run
@@ -54,13 +58,14 @@ Flags:
       --dry-run              print what would be created without writing anything
   -f, --force                overwrite files that already exist
       --go-version string    Go version for go.mod (default: version forge was built with)
+      --guide                run a beginner-friendly goal-based wizard with a tour of created files
   -h, --help                 help for new
   -i, --interactive          prompt for each option not given as a flag
   -l, --license string       license (Apache-2.0, BSD-3-Clause, MIT, none) (default "MIT")
   -m, --module string        Go module path (default: the project name)
       --no-git               do not run git init
   -o, --output string        parent directory in which to create the project (default ".")
-  -t, --type string          project type (go-cli, go-service, go-lib, python, node, rust, typescript, deno, gleam, zig, bun, java, generic) (default "go-cli")
+  -t, --type string          project type (go-cli, go-service, go-lib, python, node, rust, typescript, deno, gleam, zig, bun, java, shell, elixir, csharp, cpp, generic) (default "go-cli")
   -y, --yes                  never prompt; use flags and defaults
 ```
 
@@ -92,7 +97,7 @@ Flags:
   -m, --module string        Go module path (default: the project name)
       --name string          project name (default: current directory name)
       --no-git               do not run git init
-  -t, --type string          project type (go-cli, go-service, go-lib, python, node, rust, typescript, deno, gleam, zig, bun, java, generic) (default "go-cli")
+  -t, --type string          project type (go-cli, go-service, go-lib, python, node, rust, typescript, deno, gleam, zig, bun, java, shell, elixir, csharp, cpp, generic) (default "go-cli")
   -y, --yes                  never prompt; use flags and defaults
 ```
 
@@ -100,8 +105,9 @@ Flags:
 
 ```text
 Add individual components to the project in the current directory. The project
-type is detected from its files (go.mod, pyproject.toml, package.json, Cargo.toml)
-unless --type is given, so each component is tailored to the language.
+type is detected from its files (go.mod, pyproject.toml, tsconfig.json, deno.json,
+bun.lock, package.json, Cargo.toml, pom.xml, gleam.toml, build.zig) unless --type
+is given, so each component is tailored to the language.
 
 Existing files are never overwritten unless --force is passed; if any would be,
 nothing is written. Run "forge add" with no arguments to list the components.
@@ -111,6 +117,7 @@ Usage:
 
 Examples:
   forge add ci
+  forge add -i
   forge add dockerfile docs --dry-run
   forge add license --license Apache-2.0 --author "Jane Doe"
 
@@ -119,6 +126,7 @@ Flags:
       --dry-run          print what would be added without writing anything
   -f, --force            overwrite files that already exist
   -h, --help             help for add
+  -i, --interactive      interactively choose missing components to add
   -l, --license string   license for the license component (default "MIT")
   -m, --module string    Go module path (default: read from go.mod)
       --name string      project name (default: detected, else the directory name)
@@ -128,15 +136,16 @@ Flags:
 ## `forge upgrade`
 
 ```text
-Update the GitHub Actions pinned in the current project's .github/workflows/ to the
-versions forge's templates use today (for example actions/checkout@v4 -> @v7).
+Update the GitHub Actions pinned in .github/workflows/ and base images in Dockerfile
+to the versions forge's templates use today (for example actions/checkout@v4 -> @v7 or
+golang:1.22 -> golang:1.27).
 
-Only the version on each "uses:" line changes; the rest of every workflow stays as you
-wrote it. A pin that is already as new or newer is left alone, and pins to a commit SHA
-or a branch are never touched. Tool versions set for an action are updated when the
-update is compatible (gleam-version within 1.x); otherwise (Zig, Erlang/OTP, Java)
-upgrade only reports the newer version, since moving to it can need code changes.
-It also points out missing pieces you can add with
+Only the version on each "uses:" or "FROM" line changes; the rest of every file stays as
+you wrote it. Pins that are already as new or newer, commit SHAs, branches, image digests
+(@sha256:...), and :latest tags are never touched. Compatible tool and base image updates
+(such as Go, Deno, Bun, or Gleam within the same major version) are applied automatically;
+others (Node, Python, Java, Zig, Erlang/OTP) are reported as advisories since moving to
+them can need code changes. It also points out missing pieces you can add with
 "forge add" (such as Dependabot, which keeps these versions current from then on).
 
 Usage:
@@ -151,9 +160,46 @@ Flags:
   -h, --help      help for upgrade
 ```
 
+## `forge doctor`
+
+```text
+Inspect the project in the current directory and report its detected type,
+missing forge components that can be added with "forge add", and outdated GitHub Actions,
+tool versions, or Dockerfile base images that can be updated with "forge upgrade".
+
+This command is read-only and never modifies any files.
+
+Usage:
+  forge doctor [flags]
+
+Examples:
+  forge doctor
+  forge doctor --type go-service
+  forge doctor --json
+
+Flags:
+  -h, --help          help for doctor
+      --json          output the audit report as JSON
+  -t, --type string   override the detected project type
+```
+
+## `forge mcp`
+
+```text
+Run forge as a Model Context Protocol (MCP) server over stdin/stdout using
+newline-delimited JSON-RPC 2.0 messages. Exposes forge's scaffolding,
+component addition, diagnostics, and upgrade operations as MCP tools.
+
+Usage:
+  forge mcp [flags]
+
+Flags:
+  -h, --help   help for mcp
+```
+
 ## `forge list`
 
-Prints project types and licenses. No flags.
+Prints all 17 project types and supported licenses. No flags.
 
 ## `forge completion`
 

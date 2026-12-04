@@ -40,6 +40,14 @@ To check the download wasn't corrupted, compare it against `checksums.txt` from 
 sha256sum -c --ignore-missing checksums.txt
 ```
 
+## Option 4: Docker (no local install needed)
+
+Run the multi-arch container image (`ghcr.io/danieltso/forge`, Alpine + `git`, non-root `65534:65534`) directly against your current folder:
+
+```sh
+docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/work" -w /work ghcr.io/danieltso/forge new my-app -t python
+```
+
 ## Shell completion (optional)
 
 Lets you press <kbd>Tab</kbd> to complete commands, project types and licenses.
@@ -68,6 +76,10 @@ forge itself needs nothing else. To *run* the projects it creates you need that 
 | `rust` | Rust via [rustup](https://rustup.rs) |
 | `gleam` | [Gleam](https://gleam.run) and Erlang/OTP |
 | `zig` | [Zig](https://ziglang.org) 0.17.1 |
+| `shell` | Bash, [ShellCheck](https://www.shellcheck.net), [shfmt](https://github.com/mvdan/sh), and [bats-core](https://github.com/bats-core/bats-core) |
+| `elixir` | [Elixir](https://elixir-lang.org) 1.18+ and Erlang/OTP 28 |
+| `csharp` | [.NET 9 SDK](https://dotnet.microsoft.com) |
+| `cpp` | C++20 compiler, [CMake](https://cmake.org) (with CTest), and `clang-format` |
 | Any `Dockerfile` | Docker |
 
 Next: [Quick Start](Quick-Start)

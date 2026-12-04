@@ -19,6 +19,10 @@ gleam       Gleam on the Erlang VM (gleeunit tests, formatter, CI)
 zig         Zig 0.17 executable + library module (zig build, tests, fmt, CI)
 bun         Bun + TypeScript (bun:test, built-in type-check, single-binary build)
 java        Java 25 with Maven (JUnit 6, runnable jar, CI)
+shell       Bash CLI with shellcheck, shfmt and bats tests
+elixir      Elixir Mix project with ExUnit and mix format
+csharp      .NET 9 C# project with xUnit and dotnet format
+cpp         C++20 CMake project with CTest and clang-format
 generic     Language-agnostic project: README, LICENSE, docs/, contributing guides
 
 Licenses: Apache-2.0, BSD-3-Clause, MIT, none
@@ -70,6 +74,8 @@ Prefer one line? This does the same with defaults:
 ```sh
 forge new todo-app -d "A tiny to-do list app" -m github.com/you/todo-app
 ```
+
+Not sure which language or stack to pick? Run `forge new --guide` for a goal-based beginner wizard ("What are you building?" → matching stack → scaffold) followed by a tour of the files it created.
 
 ## 4. Look around
 
@@ -128,6 +134,6 @@ git add -A && git commit -m "Initial scaffold from forge"
 gh repo create todo-app --public --source . --push
 ```
 
-The included CI workflow runs your tests on GitHub straight away.
+The included CI workflow runs your tests on GitHub straight away. You can also run `forge doctor` anytime to check for missing components or outdated CI/Dockerfile versions.
 
 Next: [Adding Components](Adding-Components) · [Using forge with AI](Using-forge-with-AI)

@@ -1,6 +1,6 @@
 # Adding Components
 
-`forge add` drops individual pieces into a project that **already exists**, whether forge made it or not. Run it from the project folder.
+`forge add` drops any of 13 individual pieces into a project that **already exists**, whether forge made it or not. Run it from the project folder.
 
 ```console
 $ forge add
@@ -17,6 +17,7 @@ github        GitHub issue and pull request templates
 docs          docs/ index and architecture page
 makefile      Makefile with standard developer tasks
 lint          Linter / formatter configuration
+agents        AGENTS.md guide for AI coding assistants
 
 Usage: forge add <component>...
 ```
@@ -27,20 +28,37 @@ forge looks at the folder to work out the language:
 
 | Found | Treated as |
 |---|---|
-| `go.mod` and a `cmd/` folder | `go-cli` (the project name comes from `cmd/<name>` if there's exactly one) |
-| `go.mod`, no `cmd/` | `go-lib` |
+| `go.mod` and a `cmd/` folder (or root `main.go`) | `go-cli` (the project name comes from `cmd/<name>` if there's one, or module base) |
+| `go.mod`, no `cmd/` or root `main.go` | `go-lib` |
 | `pyproject.toml` | `python` (name read from `[project]`) |
-| `package.json` | `node` (name read from `"name"`) |
-| `Cargo.toml` | `rust` (name read from `[package]`) |
-| `deno.json` | `deno` |
-| `bun.lock`, `bunfig.toml`, or `"packageManager": "bun@…"` in package.json | `bun` |
-| `pom.xml` | `java` |
-| `gleam.toml` | `gleam` (name read from the top-level `name`) |
+| `deno.json` or `deno.jsonc` | `deno` (name read from `"name"`) |
+| `bun.lock`, `bun.lockb`, `bunfig.toml`, or `"packageManager": "bun@…"` / `@types/bun` in `package.json` | `bun` (name read from `"name"`) |
+| `pom.xml` | `java` (name read from `<artifactId>`) |
+| `gleam.toml` | `gleam` (name read from top-level `name`) |
 | `build.zig` | `zig` (name read from `build.zig.zon`) |
 | `package.json` and `tsconfig.json` | `typescript` (name read from `"name"`) |
+| `package.json` | `node` (name read from `"name"`) |
+| `Cargo.toml` | `rust` (name read from `[package]`) |
+| `mix.exs` | `elixir` (app name read from `mix.exs`) |
+| `*.csproj` or `*.sln` | `csharp` |
+| `CMakeLists.txt` | `cpp` (name read from `project(...)`) |
+| `.shellcheckrc` | `shell` |
 | none of these | `generic` |
 
 So `forge add ci` gives a Python project a workflow that runs ruff, mypy and pytest, and a Rust project one that runs rustfmt, clippy and cargo test. Override detection with `--type`, and the name with `--name`.
+
+## Interactive picker (`forge add -i`)
+
+Run `forge add -i` (or `--interactive`) to pick from the missing compatible components for the current project interactively:
+
+```console
+$ forge add -i
+  1) dependabot    Dependabot config: weekly dependency and CI action updates
+  2) agents        AGENTS.md guide for AI coding assistants
+Choose components (comma-separated numbers, "all", or blank to cancel): 1,2
+```
+
+Accepts comma- or space-separated numbers, `all`, or blank to cancel. (`-i` cannot be combined with explicit component arguments.)
 
 ## Examples
 
@@ -56,6 +74,7 @@ Added dockerfile to this python project:
   .dockerignore
   Dockerfile
 
+$ forge add agents                           # tailored AGENTS.md for AI assistants
 $ forge add license --license Apache-2.0 --author "Jane Doe"
 $ forge add dependabot github                # keep deps current + issue/PR templates
 ```
@@ -64,4 +83,4 @@ $ forge add dependabot github                # keep deps current + issue/PR temp
 
 - **Nothing is overwritten** unless you pass `--force`. If even one file already exists, forge writes nothing and lists the conflicts.
 - **All-or-nothing:** a typo in any component name (`forge add docs nope`) aborts before anything is written.
-- **Some pieces don't fit some types:** `dockerfile` is refused for libraries, `gleam`, `zig` and `generic` projects; `ci` needs a language.
+- **Some pieces don't fit some types:** `dockerfile` is refused for `go-lib`, `gleam`, `zig`, `elixir` and `generic` projects; `ci` and `makefile` need a language (not `generic`); `lint` applies to languages with a separate linter config (`go-*`, `rust`, `node`, `typescript`, `shell`, `cpp`).

@@ -10,7 +10,7 @@ forge refused to overwrite your files, and nothing was written. Either pick a ne
 Names must start with a letter and use only letters, digits, `.`, `_`, `-`. Rust projects can't use `.`. With `forge init` or `forge add`, the folder name is used by default; pass `--name` if the folder name isn't valid (e.g. `001`).
 
 ### `component "dockerfile" does not apply to project type "go-lib"`
-Libraries aren't run on their own, so they don't get a Dockerfile. If forge guessed the type wrong (e.g. a Go program without a `cmd/` folder), pass `--type go-cli`.
+Libraries and certain runtimes (`go-lib`, `gleam`, `zig`, `elixir`, `generic`) don't get a Dockerfile. If forge guessed the type wrong (e.g. a Go program without a `cmd/` folder), pass `--type go-cli`.
 
 ### `a project name is required`
 You ran `forge new` without a name somewhere it can't ask questions (a script or a pipe). Give a name (`forge new my-app`) or force questions with `-i`.
@@ -22,10 +22,13 @@ Use WSL, or install make (e.g. `winget install GnuWin32.Make`), or run the under
 Run `make install` first; it creates `.venv` and installs the dev tools there.
 
 ### `forge --version` shows no commit
-Builds from `go install` include the version but not the commit. Release downloads show both, e.g. `forge 0.1.3 (b877ce6)`.
+Builds from `go install` include the version but not the commit. Release downloads show both, e.g. `forge v0.8.0 (b877ce6)`.
 
 ### Can I use forge on an existing project?
-Yes: `forge init` fills the current folder (never overwriting), and `forge add` adds single pieces.
+Yes: `forge doctor` audits what's missing or outdated, `forge init` fills the current folder (never overwriting), and `forge add` (or `forge add -i`) adds single pieces.
+
+### Can I run forge without installing Go or Homebrew?
+Yes: use the official Docker image (`docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/work" -w /work ghcr.io/danieltso/forge ...`) or download a prebuilt binary from [Releases](https://github.com/DanielTso/forge/releases/latest).
 
 ### Does forge need internet?
 No. The generated projects' tools (npm, pip, cargo, Docker) may download dependencies when you use them.
