@@ -16,7 +16,7 @@ internal/scaffold/
 │   │   ├── agents/common/ # AGENTS.md template for `forge add agents`
 │   │   └── dockerfile/<lang>/   # optional Dockerfiles rendered on demand
 │   └── licenses/          # MIT, Apache-2.0, BSD-3-Clause
-├── types.go               # registry of all 23 project types
+├── types.go               # registry of all 25 project types
 ├── components.go          # registry of all 13 `forge add` components
 ├── detect.go              # language detection for `forge add` / `forge doctor`
 ├── doctor.go              # read-only project health diagnostics

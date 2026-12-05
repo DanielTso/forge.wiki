@@ -9,7 +9,7 @@ AI assistants write better code into a good structure. Without one, an AI invent
 
 ## Generate `AGENTS.md` for an existing project
 
-Run `forge add agents` inside any project to write a language-tailored `AGENTS.md` (covering exact build, test, lint, and format commands plus project layout) for AI assistants such as Claude Code, Cursor, Antigravity, Codex, and Copilot.
+Run `forge add agents` inside any project to write a project-tailored `AGENTS.md` (the exact build, test, lint and format commands, the layout and the conventions), read by Codex, OpenCode, Antigravity, Copilot and Cursor. It also writes a `CLAUDE.md` containing `@AGENTS.md`, because Claude Code reads `CLAUDE.md` (and skips `AGENTS.md` when one exists). If you already have a `CLAUDE.md`, forge keeps it, also with `--force`, and tells you to add the `@AGENTS.md` line. Gemini CLI reads `AGENTS.md` after you add `"context": {"fileName": ["AGENTS.md", "GEMINI.md"]}` to `.gemini/settings.json`.
 
 ## Run as an MCP server (`forge mcp`)
 
@@ -17,24 +17,45 @@ Run `forge add agents` inside any project to write a language-tailored `AGENTS.m
 
 | Tool | What it does |
 |---|---|
-| `list_types` | Lists all 23 project types, descriptions, and supported licenses |
+| `list_types` | Lists all 25 project types, descriptions, and supported licenses |
 | `doctor` | Audits a project directory for missing components and outdated CI/Docker pins |
 | `new_project` | Scaffolds a new project with the same validation and safety checks as `forge new` |
 | `add_components` | Adds components (e.g. `ci`, `dockerfile`, `agents`) to an existing directory |
 | `upgrade` | Checks or upgrades GitHub Actions, workflow tool versions, and Dockerfile base images |
 
-Add it to your MCP client configuration (Claude Code, Cursor, Antigravity, Codex):
+Register it once in your agent:
+
+| Agent | Command |
+|---|---|
+| Claude Code | `claude mcp add --scope project forge -- forge mcp` (writes `.mcp.json`; `--scope user` for all projects) |
+| OpenAI Codex CLI | `codex mcp add forge -- forge mcp` |
+| OpenCode | `opencode mcp add forge -- forge mcp` (`--global` for all projects) |
+| Google Antigravity | `agy mcp add forge -- forge mcp` |
+| Gemini CLI | `gemini mcp add forge forge mcp` (`-s user` for all projects) |
+| GitHub Copilot CLI | `copilot mcp add forge -- forge mcp` |
+| Cursor | put the JSON below in `.cursor/mcp.json` (or `~/.cursor/mcp.json`) |
+
+Or add it to a config file. JSON (Claude Code `.mcp.json`, Cursor `.cursor/mcp.json`, Antigravity `.agents/mcp_config.json`, Gemini CLI `.gemini/settings.json`):
 
 ```json
 {
   "mcpServers": {
-    "forge": {
-      "command": "forge",
-      "args": ["mcp"]
-    }
+    "forge": { "command": "forge", "args": ["mcp"] }
   }
 }
 ```
+
+Codex (`~/.codex/config.toml`, or `.codex/config.toml` in a trusted project):
+
+```toml
+[mcp_servers.forge]
+command = "forge"
+args = ["mcp"]
+```
+
+## Install the forge skill
+
+[`skills/forge/`](https://github.com/DanielTso/forge/tree/main/skills/forge) teaches an agent forge's flags and habits (preview with `--dry-run`, never `--force` without asking). Copy or symlink it to `.agents/skills/forge` (Codex, OpenCode, Antigravity, Gemini CLI, Copilot CLI, Cursor) or `.claude/skills/forge` (Claude Code). For every project, use the same folders under your home directory (`~/.agents/skills/forge`, `~/.claude/skills/forge`), except Antigravity, whose global folder is `~/.gemini/config/skills/forge`.
 
 ## Prompts you can paste into Claude Code
 

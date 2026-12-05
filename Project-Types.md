@@ -1,6 +1,6 @@
 # Project Types
 
-forge v0.12.0 supports 23 project types. Pick the type with `-t` / `--type` (default `go-cli`), choose from the menu in `forge new`, or run `forge new --guide` to pick by goal.
+forge v0.13.0 supports 25 project types. Pick the type with `-t` / `--type` (default `go-cli`), choose from the menu in `forge new`, or run `forge new --guide` to pick by goal.
 
 | Type | Best for |
 |---|---|
@@ -8,7 +8,9 @@ forge v0.12.0 supports 23 project types. Pick the type with `-t` / `--type` (def
 | [`go-service`](#go-service) | An HTTP API / web service in Go. |
 | [`go-lib`](#go-lib) | A reusable Go package for other programs to import. |
 | [`python`](#python) | A Python package with a command-line entry point. |
+| [`fastapi`](#fastapi) | A Python web API with FastAPI. |
 | [`node-web`](#node-web) | A web app: HTML/CSS/JS frontend plus a Node.js backend. |
+| [`nextjs`](#nextjs) | A Next.js web app: React pages plus API routes, in TypeScript. |
 | [`node`](#node) | A Node.js command-line tool or library (ES modules). |
 | [`rust`](#rust) | A Rust program with its logic in a library crate. |
 | [`typescript`](#typescript) | TypeScript on Node.js, for CLIs, APIs and libraries. |
@@ -211,6 +213,49 @@ my-python
 
 **Common commands:** make install · make test · make run · make check
 
+## fastapi
+
+A Python web API with FastAPI. `src/<name>/main.py` holds the FastAPI `app`: each route has typed parameters and returns a pydantic model, so FastAPI validates requests and publishes interactive docs at `/docs`. Logic without HTTP lives in `greeting.py`. `tests/test_api.py` calls the app through `TestClient` (no server needed). `[tool.fastapi]` in `pyproject.toml` tells `fastapi dev` and `fastapi run` where the app is. ruff and strict mypy (with the pydantic plugin) check the code. The Dockerfile serves it on port 8000 as `nobody`. Run `make install`, then `make dev` and open http://localhost:8000/docs.
+
+```sh
+forge new my-fastapi -t fastapi
+```
+
+```text
+my-fastapi
+├── .github
+│   ├── ISSUE_TEMPLATE
+│   │   └── bug_report.md
+│   ├── workflows
+│   │   └── ci.yml
+│   ├── dependabot.yml
+│   └── pull_request_template.md
+├── docs
+│   ├── README.md
+│   └── architecture.md
+├── src
+│   └── my_fastapi
+│       ├── __init__.py
+│       ├── greeting.py
+│       └── main.py
+├── tests
+│   └── test_api.py
+├── .dockerignore
+├── .editorconfig
+├── .gitignore
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── Dockerfile
+├── LICENSE
+├── Makefile
+├── README.md
+└── pyproject.toml
+
+8 directories, 20 files
+```
+
+**Common commands:** make install · make dev · make test · make check · make run · make docker
+
 ## node-web
 
 A web app: HTML/CSS/JS frontend plus a Node.js backend. `public/` holds the page the browser loads (`index.html`, `css/styles.css`, `js/app.js`, no build step). `src/server.js` is a zero-dependency `node:http` server that serves `public/`, answers `/healthz` and a JSON API under `/api/`, refuses paths that leave `public/`, and shuts down cleanly. Logic without HTTP lives in `src/lib/`. `test/server.test.js` starts the real server and checks the page, the API and the path-traversal guard. A Dockerfile (port 3000, non-root) is included. `make run`, then open http://localhost:3000.
@@ -260,6 +305,65 @@ my-node-web
 ```
 
 **Common commands:** make install · make run · make dev · make test · make check · make docker
+
+## nextjs
+
+A Next.js web app: React pages plus API routes, in TypeScript. `app/` is the App Router: `layout.tsx` and `page.tsx` are React Server Components rendered on the server, `greeter.tsx` is a Client Component (`"use client"`) with the interactive form, and `app/api/greeting/route.ts` and `app/healthz/route.ts` are route handlers that answer JSON. Logic without React lives in `lib/`. `tests/` runs Vitest with jsdom and Testing Library. ESLint uses Next.js's rules, `make typecheck` runs `next typegen` then `tsc`, and TypeScript is pinned to 6.x for language-server support. The Dockerfile builds Next's standalone server (port 3000, non-root). Run `make install`, then `make dev` and open http://localhost:3000.
+
+```sh
+forge new my-nextjs -t nextjs
+```
+
+```text
+my-nextjs
+├── .github
+│   ├── ISSUE_TEMPLATE
+│   │   └── bug_report.md
+│   ├── workflows
+│   │   └── ci.yml
+│   ├── dependabot.yml
+│   └── pull_request_template.md
+├── app
+│   ├── api
+│   │   └── greeting
+│   │       └── route.ts
+│   ├── healthz
+│   │   └── route.ts
+│   ├── globals.css
+│   ├── greeter.tsx
+│   ├── layout.tsx
+│   └── page.tsx
+├── docs
+│   ├── README.md
+│   └── architecture.md
+├── lib
+│   └── greeting.ts
+├── public
+│   └── robots.txt
+├── tests
+│   ├── api.test.ts
+│   ├── greeter.test.tsx
+│   └── greeting.test.ts
+├── .dockerignore
+├── .editorconfig
+├── .gitignore
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── Dockerfile
+├── LICENSE
+├── Makefile
+├── README.md
+├── eslint.config.mjs
+├── next-env.d.ts
+├── next.config.ts
+├── package.json
+├── tsconfig.json
+└── vitest.config.mts
+
+12 directories, 32 files
+```
+
+**Common commands:** make install · make dev · make check · make build · make run · make docker
 
 ## node
 
@@ -1002,4 +1106,4 @@ my-generic
 
 **Common commands:** (no Makefile)
 
-To add a Dockerfile to `go-cli`, `python`, `node`, `typescript`, `deno`, `bun`, `java`, `rust`, `shell`, `csharp`, `cpp`, `ruby`, `php`, `kotlin` or `swift` projects: `forge add dockerfile` (`go-service` and `node-web` already include one). See [Adding Components](Adding-Components).
+To add a Dockerfile to `go-cli`, `python`, `node`, `typescript`, `deno`, `bun`, `java`, `rust`, `shell`, `csharp`, `cpp`, `ruby`, `php`, `kotlin` or `swift` projects: `forge add dockerfile` (`go-service`, `node-web`, `nextjs` and `fastapi` already include one). See [Adding Components](Adding-Components).

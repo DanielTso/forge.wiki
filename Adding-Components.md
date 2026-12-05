@@ -17,7 +17,7 @@ github        GitHub issue and pull request templates
 docs          docs/ index and architecture page
 makefile      Makefile with standard developer tasks
 lint          Linter / formatter configuration
-agents        AGENTS.md guide for AI coding assistants
+agents        AGENTS.md guide for AI coding agents (+ CLAUDE.md importing it)
 
 Usage: forge add <component>...
 ```
@@ -30,6 +30,7 @@ forge looks at the folder to work out the language:
 |---|---|
 | `go.mod` and a `cmd/` folder (or root `main.go`) | `go-cli` (the project name comes from `cmd/<name>` if there's one, or module base) |
 | `go.mod`, no `cmd/` or root `main.go` | `go-lib` |
+| `pyproject.toml` with `[tool.fastapi]` or a `fastapi` dependency | `fastapi` (name read from `[project]`) |
 | `pyproject.toml` | `python` (name read from `[project]`) |
 | `deno.json` or `deno.jsonc` | `deno` (name read from `"name"`) |
 | `bun.lock`, `bun.lockb`, `bunfig.toml`, or `"packageManager": "bun@…"` / `@types/bun` in `package.json` | `bun` (name read from `"name"`) |
@@ -38,6 +39,7 @@ forge looks at the folder to work out the language:
 | `build.zig` | `zig` (name read from `build.zig.zon`) |
 | `*.gemspec`, or `Gemfile` with a `Rakefile` or `config.ru` | `ruby` (name read from `exe/` or the gemspec; wins over `package.json`) |
 | `composer.json` | `php` (name read from `"name"`; wins over `package.json`) |
+| `package.json` with a `next.config.*` file or a `next` dependency | `nextjs` (name read from `"name"`) |
 | `package.json` and `tsconfig.json` | `typescript` (name read from `"name"`) |
 | `package.json` with `src/server.js` and `public/index.html` | `node-web` (name read from `"name"`) |
 | `package.json` | `node` (name read from `"name"`) |
@@ -61,7 +63,7 @@ Run `forge add -i` (or `--interactive`) to pick from the missing compatible comp
 ```console
 $ forge add -i
   1) dependabot    Dependabot config: weekly dependency and CI action updates
-  2) agents        AGENTS.md guide for AI coding assistants
+  2) agents        AGENTS.md guide for AI coding agents (+ CLAUDE.md importing it)
 Choose components (comma-separated numbers, "all", or blank to cancel): 1,2
 ```
 

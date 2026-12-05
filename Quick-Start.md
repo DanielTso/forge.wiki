@@ -29,6 +29,8 @@ kotlin      Kotlin/JVM app with Gradle Kotlin DSL, JUnit and ktlint
 swift       Swift package: executable + library, swift-testing, swift-format
 opentofu    OpenTofu/Terraform module: variables, outputs, tofu test, tofu fmt
 node-web    Node.js web app: HTML/CSS/JS frontend + zero-dependency node:http backend, Dockerfile
+nextjs      Next.js app (App Router, React, TypeScript, route handlers, Vitest, ESLint, Dockerfile)
+fastapi     FastAPI web API (src layout, pydantic models, pytest TestClient, ruff, mypy, Dockerfile)
 generic     Language-agnostic project: README, LICENSE, docs/, contributing guides
 
 Licenses: Apache-2.0, BSD-3-Clause, MIT, none
