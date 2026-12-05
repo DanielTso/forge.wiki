@@ -80,6 +80,10 @@ forge itself needs nothing else. To *run* the projects it creates you need that 
 | `elixir` | [Elixir](https://elixir-lang.org) 1.20+ and Erlang/OTP 28 |
 | `csharp` | [.NET 10 SDK](https://dotnet.microsoft.com) |
 | `cpp` | C++20 compiler, [CMake](https://cmake.org) (with CTest), and `clang-format` |
+| `ruby` | [Ruby](https://www.ruby-lang.org) 3.2+ (CI uses 4.0) and Bundler |
+| `php` | [PHP](https://www.php.net) 8.4+ (CI uses 8.5) and [Composer](https://getcomposer.org) |
+| `kotlin` | a JDK 25 and [Gradle](https://gradle.org) 9.9 (forge does not generate a Gradle wrapper; install Gradle or run `gradle wrapper`) |
+| `swift` | [Swift](https://www.swift.org) 6.4 (includes SwiftPM, swift-testing and `swift-format`) |
 | Any `Dockerfile` | Docker |
 
 Next: [Quick Start](Quick-Start)

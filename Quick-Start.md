@@ -23,6 +23,10 @@ shell       Bash CLI with shellcheck, shfmt and bats tests
 elixir      Elixir Mix project with ExUnit and mix format
 csharp      .NET 10 C# project with xUnit and dotnet format
 cpp         C++20 CMake project with CTest and clang-format
+ruby        Ruby gem with Bundler, Minitest and RuboCop
+php         PHP Composer package (PSR-4, PHPUnit, PHPStan)
+kotlin      Kotlin/JVM app with Gradle Kotlin DSL, JUnit and ktlint
+swift       Swift package: executable + library, swift-testing, swift-format
 generic     Language-agnostic project: README, LICENSE, docs/, contributing guides
 
 Licenses: Apache-2.0, BSD-3-Clause, MIT, none

@@ -44,6 +44,9 @@ Some actions take a tool version in their `with:` block (or a strategy `matrix`)
 | `dotnet-version` | `actions/setup-dotnet` | Reports the newer version as an advisory only (wildcards such as `10.0.x` are understood and keep their `.x`) |
 | `version` | `mlugg/setup-zig` | Reports the newer version as an advisory only: Zig's stdlib changes every release |
 | `java-version` | `actions/setup-java` | Reports the newer version as an advisory only |
+| `ruby-version` | `ruby/setup-ruby` | Reports the newer version as an advisory only |
+| `php-version` | `shivammathur/setup-php` | Reports the newer version as an advisory only |
+| `gradle-version` | `gradle/actions/setup-gradle` | Reports the newer version as an advisory only |
 
 ```console
 Newer versions available (not changed):
@@ -59,6 +62,10 @@ Newer versions available (not changed):
 | `golang`, `denoland/deno`, `oven/bun` | Updated within the same major version |
 | `python`, `node`, `eclipse-temurin`, `maven` | Reported as advisories only (major/minor bumps can need code or dependency changes) |
 | `alpine`, `debian` (`-slim`; codenames such as `bookworm` and `trixie` are understood), `mcr.microsoft.com/dotnet/sdk`, `mcr.microsoft.com/dotnet/runtime` | Reported as advisories only |
+| `ruby` (`-slim`), `php` (`-cli`), `swift` (with or without `-slim`) | Reported as advisories only |
+| `gradle` (tags like `9.9.3-jdk25`: the Gradle version is tracked and the `-jdkNN` part is kept) | Reported as advisories only |
+
+`composer:2`, `rust:1` and `gcr.io/distroless/*` are not tracked (floating major tag, or the Debian version is in the image name).
 
 Digests (`@sha256:...`), `:latest`, non-numeric tags, and mismatched suffixes (such as `-alpine` when forge uses `-slim`) are never modified.
 

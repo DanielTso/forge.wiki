@@ -1,6 +1,6 @@
 # Project Types
 
-forge v0.8.1 supports 17 project types. Pick the type with `-t` / `--type` (default `go-cli`), choose from the menu in `forge new`, or run `forge new --guide` to pick by goal.
+forge v0.9.0 supports 21 project types. Pick the type with `-t` / `--type` (default `go-cli`), choose from the menu in `forge new`, or run `forge new --guide` to pick by goal.
 
 | Type | Best for |
 |---|---|
@@ -20,6 +20,10 @@ forge v0.8.1 supports 17 project types. Pick the type with `-t` / `--type` (defa
 | [`elixir`](#elixir) | An Elixir Mix project with ExUnit tests. |
 | [`csharp`](#csharp) | A .NET 10 C# project with xUnit tests. |
 | [`cpp`](#cpp) | A C++20 CMake project with CTest and clang-format. |
+| [`ruby`](#ruby) | A Ruby gem with Bundler, Minitest and RuboCop. |
+| [`php`](#php) | A PHP Composer package with PHPUnit and PHPStan. |
+| [`kotlin`](#kotlin) | A Kotlin/JVM app with Gradle Kotlin DSL, JUnit and ktlint. |
+| [`swift`](#swift) | A Swift package with an executable, a library, swift-testing and swift-format. |
 | [`generic`](#generic) | Any language, or docs-only projects. |
 
 ## Files every type gets
@@ -695,6 +699,188 @@ my-cpp
 
 **Common commands:** make build · make run · make test · make fmt · make check
 
+## ruby
+
+A Ruby gem with Bundler, Minitest and RuboCop. `lib/<snake>.rb` defines the `<Pascal>` module, `exe/<name>` is the command, and `test/<snake>_test.rb` runs Minitest through `bundle exec rake test`. RuboCop (`.rubocop.yml`) checks style. Targets Ruby 4.0 (the gemspec allows 3.2+). Run `make install` first. Names that clash with Ruby core or its tooling (`array`, `kernel`, `bundler`, `minitest`, `rake`, `rubocop`) are refused when creating a project.
+
+```sh
+forge new my-ruby -t ruby
+```
+
+```text
+my-ruby
+├── .github
+│   ├── ISSUE_TEMPLATE
+│   │   └── bug_report.md
+│   ├── workflows
+│   │   └── ci.yml
+│   ├── dependabot.yml
+│   └── pull_request_template.md
+├── docs
+│   ├── README.md
+│   └── architecture.md
+├── exe
+│   └── my-ruby
+├── lib
+│   ├── my_ruby
+│   │   └── version.rb
+│   └── my_ruby.rb
+├── test
+│   ├── my_ruby_test.rb
+│   └── test_helper.rb
+├── .editorconfig
+├── .gitignore
+├── .rubocop.yml
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── Gemfile
+├── LICENSE
+├── Makefile
+├── README.md
+├── Rakefile
+└── my_ruby.gemspec
+
+9 directories, 22 files
+```
+
+**Common commands:** make install · make run · make test · make lint · make fmt · make check
+
+## php
+
+A PHP Composer package with PHPUnit and PHPStan. `src/Greeter.php` is the library (PSR-4 autoloaded), `bin/<name>` is the command, and `tests/GreeterTest.php` runs PHPUnit 13. PHPStan runs at level max, and `composer validate --strict` checks `composer.json`. CI uses PHP 8.5; the package requires 8.4 or newer. The namespace is `<Vendor>\<Pascal>`: the vendor comes from a `github.com` module path (`-m github.com/you/x` gives `You\X`), otherwise it is `App`. Run `make install` first.
+
+```sh
+forge new my-php -t php
+```
+
+```text
+my-php
+├── .github
+│   ├── ISSUE_TEMPLATE
+│   │   └── bug_report.md
+│   ├── workflows
+│   │   └── ci.yml
+│   ├── dependabot.yml
+│   └── pull_request_template.md
+├── bin
+│   └── my-php
+├── docs
+│   ├── README.md
+│   └── architecture.md
+├── src
+│   └── Greeter.php
+├── tests
+│   └── GreeterTest.php
+├── .editorconfig
+├── .gitignore
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── LICENSE
+├── Makefile
+├── README.md
+├── composer.json
+├── phpstan.dist.neon
+└── phpunit.xml.dist
+
+8 directories, 19 files
+```
+
+**Common commands:** make install · make run · make test · make lint · make check
+
+## kotlin
+
+A Kotlin/JVM app with Gradle Kotlin DSL, JUnit and ktlint. `src/main/kotlin/<package>/App.kt` holds the code and `src/test/kotlin/<package>/AppTest.kt` the JUnit 6 tests. `build.gradle.kts` uses Kotlin 2.4 on JDK 25 with the `application` plugin and ktlint, and `make check` runs `gradle check`. forge does not generate a Gradle wrapper (Gradle 9.9 must be installed, or run `gradle wrapper`). The package comes from the module path like `java`: `-m github.com/<user>/<repo>` gives `io.github.<user>.<name>`, otherwise `com.example.<name>`. Package segments that are Kotlin keywords (`fun`, `object`, …) are refused when creating a project.
+
+```sh
+forge new my-kotlin -t kotlin
+```
+
+```text
+my-kotlin
+├── .github
+│   ├── ISSUE_TEMPLATE
+│   │   └── bug_report.md
+│   ├── workflows
+│   │   └── ci.yml
+│   ├── dependabot.yml
+│   └── pull_request_template.md
+├── docs
+│   ├── README.md
+│   └── architecture.md
+├── src
+│   ├── main
+│   │   └── kotlin
+│   │       └── io
+│   │           └── github
+│   │               └── you
+│   │                   └── mykotlin
+│   │                       └── App.kt
+│   └── test
+│       └── kotlin
+│           └── io
+│               └── github
+│                   └── you
+│                       └── mykotlin
+│                           └── AppTest.kt
+├── .editorconfig
+├── .gitignore
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── LICENSE
+├── Makefile
+├── README.md
+├── build.gradle.kts
+├── gradle.properties
+└── settings.gradle.kts
+
+18 directories, 18 files
+```
+
+**Common commands:** make build · make run · make test · make fmt · make lint · make check
+
+## swift
+
+A Swift package with an executable, a library, swift-testing and swift-format. `Sources/<Pascal>/` is the library, `Sources/<Pascal>CLI/main.swift` the executable, and `Tests/<Pascal>Tests/` runs swift-testing. `.swift-format` configures the formatter, and `make lint` fails on any warning. Targets Swift 6.4; CI runs inside the `swift:6.4` container. Module names that clash with the toolchain (`Swift`, `Foundation`, `XCTest`, `Testing`, `Dispatch`) are refused when creating a project.
+
+```sh
+forge new my-swift -t swift
+```
+
+```text
+my-swift
+├── .github
+│   ├── ISSUE_TEMPLATE
+│   │   └── bug_report.md
+│   ├── workflows
+│   │   └── ci.yml
+│   ├── dependabot.yml
+│   └── pull_request_template.md
+├── Sources
+│   ├── MySwift
+│   │   └── Greeting.swift
+│   └── MySwiftCLI
+│       └── main.swift
+├── Tests
+│   └── MySwiftTests
+│       └── GreetingTests.swift
+├── docs
+│   ├── README.md
+│   └── architecture.md
+├── .editorconfig
+├── .gitignore
+├── .swift-format
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── LICENSE
+├── Makefile
+├── Package.swift
+└── README.md
+
+10 directories, 18 files
+```
+
+**Common commands:** make build · make run · make test · make fmt · make lint · make check
+
 ## generic
 
 Any language, or docs-only projects. Only the shared, language-neutral files. Use it for documentation repos, or languages forge has no template for yet.
@@ -725,4 +911,4 @@ my-generic
 
 **Common commands:** (no Makefile)
 
-To add a Dockerfile to `go-cli`, `python`, `node`, `typescript`, `deno`, `bun`, `java`, `rust`, `shell`, `csharp` or `cpp` projects: `forge add dockerfile` (`go-service` already includes one). See [Adding Components](Adding-Components).
+To add a Dockerfile to `go-cli`, `python`, `node`, `typescript`, `deno`, `bun`, `java`, `rust`, `shell`, `csharp`, `cpp`, `ruby`, `php`, `kotlin` or `swift` projects: `forge add dockerfile` (`go-service` already includes one). See [Adding Components](Adding-Components).

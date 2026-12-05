@@ -1,6 +1,6 @@
 # Command Reference
 
-Output of each command's `--help`, from forge v0.8.1 (17 project types, 13 components).
+Output of each command's `--help`, from forge v0.9.0 (21 project types, 13 components).
 
 ## `forge `
 
@@ -62,10 +62,10 @@ Flags:
   -h, --help                 help for new
   -i, --interactive          prompt for each option not given as a flag
   -l, --license string       license (Apache-2.0, BSD-3-Clause, MIT, none) (default "MIT")
-  -m, --module string        Go module path (default: the project name)
+  -m, --module string        Go module path; for java/kotlin/php, github.com/<user>/<repo> sets the package or Composer vendor (default: the project name)
       --no-git               do not run git init
   -o, --output string        parent directory in which to create the project (default ".")
-  -t, --type string          project type (go-cli, go-service, go-lib, python, node, rust, typescript, deno, gleam, zig, bun, java, shell, elixir, csharp, cpp, generic) (default "go-cli")
+  -t, --type string          project type (go-cli, go-service, go-lib, python, node, rust, typescript, deno, gleam, zig, bun, java, shell, elixir, csharp, cpp, ruby, php, kotlin, swift, generic) (default "go-cli")
   -y, --yes                  never prompt; use flags and defaults
 ```
 
@@ -94,10 +94,10 @@ Flags:
   -h, --help                 help for init
   -i, --interactive          prompt for each option not given as a flag
   -l, --license string       license (Apache-2.0, BSD-3-Clause, MIT, none) (default "MIT")
-  -m, --module string        Go module path (default: the project name)
+  -m, --module string        Go module path; for java/kotlin/php, github.com/<user>/<repo> sets the package or Composer vendor (default: the project name)
       --name string          project name (default: current directory name)
       --no-git               do not run git init
-  -t, --type string          project type (go-cli, go-service, go-lib, python, node, rust, typescript, deno, gleam, zig, bun, java, shell, elixir, csharp, cpp, generic) (default "go-cli")
+  -t, --type string          project type (go-cli, go-service, go-lib, python, node, rust, typescript, deno, gleam, zig, bun, java, shell, elixir, csharp, cpp, ruby, php, kotlin, swift, generic) (default "go-cli")
   -y, --yes                  never prompt; use flags and defaults
 ```
 
@@ -106,7 +106,8 @@ Flags:
 ```text
 Add individual components to the project in the current directory. The project
 type is detected from its files (go.mod, pyproject.toml, tsconfig.json, deno.json,
-bun.lock, package.json, Cargo.toml, pom.xml, gleam.toml, build.zig) unless --type
+bun.lock, package.json, Cargo.toml, pom.xml, gleam.toml, build.zig, mix.exs, *.csproj,
+CMakeLists.txt, Gemfile, composer.json, build.gradle.kts, Package.swift) unless --type
 is given, so each component is tailored to the language.
 
 Existing files are never overwritten unless --force is passed; if any would be,
@@ -199,7 +200,7 @@ Flags:
 
 ## `forge list`
 
-Prints all 17 project types and supported licenses. No flags.
+Prints all 21 project types and supported licenses. No flags.
 
 ## `forge completion`
 

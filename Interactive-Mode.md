@@ -20,7 +20,7 @@ Behaviour-only flags like `--no-git`, `--force` and `--dry-run` don't stop it as
 1. **Project name**: letters, digits, `.`, `_`, `-`; must start with a letter. (`forge init` suggests the folder name.)
 2. **Project type**: type the number or the name.
 3. **Description**: one line; goes into the README, package metadata and code comments.
-4. **Module path** (Go and Java types only), e.g. `github.com/you/my-app`.
+4. **Module path** (Go, Java, Kotlin and PHP types only), e.g. `github.com/you/my-app`.
 5. **Author**: defaults to your `git config user.name`.
 6. **License**: `MIT`, `Apache-2.0`, `BSD-3-Clause` or `none` (not case-sensitive).
 
@@ -31,7 +31,7 @@ Project name: 1bad
   invalid project name "1bad": must start with a letter and contain only letters, digits, '.', '_' or '-'
 Project name: good-name
 Choose [1]: 99
-  enter a number between 1 and 17, or a type name
+  enter a number between 1 and 21, or a type name
 ```
 
 ## Example: mix flags and questions

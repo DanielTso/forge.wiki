@@ -36,12 +36,17 @@ forge looks at the folder to work out the language:
 | `pom.xml` | `java` (name read from `<artifactId>`) |
 | `gleam.toml` | `gleam` (name read from top-level `name`) |
 | `build.zig` | `zig` (name read from `build.zig.zon`) |
+| `*.gemspec`, or `Gemfile` with a `Rakefile` or `config.ru` | `ruby` (name read from `exe/` or the gemspec; wins over `package.json`) |
+| `composer.json` | `php` (name read from `"name"`; wins over `package.json`) |
 | `package.json` and `tsconfig.json` | `typescript` (name read from `"name"`) |
 | `package.json` | `node` (name read from `"name"`) |
 | `Cargo.toml` | `rust` (name read from `[package]`) |
 | `mix.exs` | `elixir` (app name read from `mix.exs`) |
 | `*.csproj`, `*.sln` or `*.slnx` | `csharp` |
 | `CMakeLists.txt` | `cpp` (name read from `project(...)`) |
+| `build.gradle.kts` or `build.gradle` that applies the Kotlin plugin | `kotlin` (name read from `settings.gradle.kts`; `pom.xml` still wins and means `java`) |
+| `Package.swift` | `swift` (name read from the manifest) |
+| `Gemfile` alone | `ruby`, only when no other manifest matches (React Native and fastlane repos carry a root `Gemfile` too) |
 | `.shellcheckrc` | `shell` |
 | none of these | `generic` |
 
@@ -83,4 +88,4 @@ $ forge add dependabot github                # keep deps current + issue/PR temp
 
 - **Nothing is overwritten** unless you pass `--force`. If even one file already exists, forge writes nothing and lists the conflicts.
 - **All-or-nothing:** a typo in any component name (`forge add docs nope`) aborts before anything is written.
-- **Some pieces don't fit some types:** `dockerfile` is refused for `go-lib`, `gleam`, `zig`, `elixir` and `generic` projects; `ci` and `makefile` need a language (not `generic`); `lint` applies to languages with a separate linter config (`go-*`, `rust`, `node`, `typescript`, `shell`, `cpp`).
+- **Some pieces don't fit some types:** `dockerfile` is refused for `go-lib`, `gleam`, `zig`, `elixir` and `generic` projects; `ci` and `makefile` need a language (not `generic`); `lint` applies to languages with a separate linter config (`go-*`, `rust`, `node`, `typescript`, `shell`, `cpp`, `ruby`, `php`, `swift`; `kotlin` runs ktlint from Gradle and has no separate file).
