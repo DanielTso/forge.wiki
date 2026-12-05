@@ -1,6 +1,6 @@
 # Project Types
 
-forge v0.11.0 supports 22 project types. Pick the type with `-t` / `--type` (default `go-cli`), choose from the menu in `forge new`, or run `forge new --guide` to pick by goal.
+forge v0.12.0 supports 23 project types. Pick the type with `-t` / `--type` (default `go-cli`), choose from the menu in `forge new`, or run `forge new --guide` to pick by goal.
 
 | Type | Best for |
 |---|---|
@@ -8,6 +8,7 @@ forge v0.11.0 supports 22 project types. Pick the type with `-t` / `--type` (def
 | [`go-service`](#go-service) | An HTTP API / web service in Go. |
 | [`go-lib`](#go-lib) | A reusable Go package for other programs to import. |
 | [`python`](#python) | A Python package with a command-line entry point. |
+| [`node-web`](#node-web) | A web app: HTML/CSS/JS frontend plus a Node.js backend. |
 | [`node`](#node) | A Node.js command-line tool or library (ES modules). |
 | [`rust`](#rust) | A Rust program with its logic in a library crate. |
 | [`typescript`](#typescript) | TypeScript on Node.js, for CLIs, APIs and libraries. |
@@ -209,6 +210,56 @@ my-python
 ```
 
 **Common commands:** make install · make test · make run · make check
+
+## node-web
+
+A web app: HTML/CSS/JS frontend plus a Node.js backend. `public/` holds the page the browser loads (`index.html`, `css/styles.css`, `js/app.js`, no build step). `src/server.js` is a zero-dependency `node:http` server that serves `public/`, answers `/healthz` and a JSON API under `/api/`, refuses paths that leave `public/`, and shuts down cleanly. Logic without HTTP lives in `src/lib/`. `test/server.test.js` starts the real server and checks the page, the API and the path-traversal guard. A Dockerfile (port 3000, non-root) is included. `make run`, then open http://localhost:3000.
+
+```sh
+forge new my-node-web -t node-web
+```
+
+```text
+my-node-web
+├── .github
+│   ├── ISSUE_TEMPLATE
+│   │   └── bug_report.md
+│   ├── workflows
+│   │   └── ci.yml
+│   ├── dependabot.yml
+│   └── pull_request_template.md
+├── docs
+│   ├── README.md
+│   └── architecture.md
+├── public
+│   ├── css
+│   │   └── styles.css
+│   ├── js
+│   │   └── app.js
+│   └── index.html
+├── src
+│   ├── lib
+│   │   └── greeting.js
+│   └── server.js
+├── test
+│   ├── greeting.test.js
+│   └── server.test.js
+├── .dockerignore
+├── .editorconfig
+├── .gitignore
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── Dockerfile
+├── LICENSE
+├── Makefile
+├── README.md
+├── eslint.config.js
+└── package.json
+
+11 directories, 24 files
+```
+
+**Common commands:** make install · make run · make dev · make test · make check · make docker
 
 ## node
 
@@ -951,4 +1002,4 @@ my-generic
 
 **Common commands:** (no Makefile)
 
-To add a Dockerfile to `go-cli`, `python`, `node`, `typescript`, `deno`, `bun`, `java`, `rust`, `shell`, `csharp`, `cpp`, `ruby`, `php`, `kotlin` or `swift` projects: `forge add dockerfile` (`go-service` already includes one). See [Adding Components](Adding-Components).
+To add a Dockerfile to `go-cli`, `python`, `node`, `typescript`, `deno`, `bun`, `java`, `rust`, `shell`, `csharp`, `cpp`, `ruby`, `php`, `kotlin` or `swift` projects: `forge add dockerfile` (`go-service` and `node-web` already include one). See [Adding Components](Adding-Components).

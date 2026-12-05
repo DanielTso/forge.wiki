@@ -39,6 +39,7 @@ forge looks at the folder to work out the language:
 | `*.gemspec`, or `Gemfile` with a `Rakefile` or `config.ru` | `ruby` (name read from `exe/` or the gemspec; wins over `package.json`) |
 | `composer.json` | `php` (name read from `"name"`; wins over `package.json`) |
 | `package.json` and `tsconfig.json` | `typescript` (name read from `"name"`) |
+| `package.json` with `src/server.js` and `public/index.html` | `node-web` (name read from `"name"`) |
 | `package.json` | `node` (name read from `"name"`) |
 | `Cargo.toml` | `rust` (name read from `[package]`) |
 | `mix.exs` | `elixir` (app name read from `mix.exs`) |

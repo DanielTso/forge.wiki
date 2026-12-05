@@ -107,7 +107,7 @@ forge itself needs nothing else. To *run* the projects it creates you need that 
 |---|---|
 | `go-cli`, `go-service`, `go-lib` | Go; optionally [golangci-lint](https://golangci-lint.run) for `make lint` |
 | `python` | Python 3.10+ (the Makefile creates a private `.venv`) |
-| `node` | Node.js 20+ |
+| `node`, `node-web` | Node.js 22+ |
 | `typescript` | Node.js 22+ |
 | `deno` | [Deno](https://deno.com) 2.x |
 | `bun` | [Bun](https://bun.sh) 1.4 |

@@ -16,7 +16,7 @@ internal/scaffold/
 │   │   ├── agents/common/ # AGENTS.md template for `forge add agents`
 │   │   └── dockerfile/<lang>/   # optional Dockerfiles rendered on demand
 │   └── licenses/          # MIT, Apache-2.0, BSD-3-Clause
-├── types.go               # registry of all 22 project types
+├── types.go               # registry of all 23 project types
 ├── components.go          # registry of all 13 `forge add` components
 ├── detect.go              # language detection for `forge add` / `forge doctor`
 ├── doctor.go              # read-only project health diagnostics
@@ -31,7 +31,7 @@ Templates are compiled into the binary with `go:embed`.
 - Files ending in `.tmpl` are rendered with Go's `text/template` using **`<%` `%>`** delimiters (so GitHub's `${{ }}` and code braces need no escaping); the suffix is removed. Other files are copied as-is.
 - In paths, `__name__` becomes the project name, `__pkg__` the Go package name, `__snake__` the snake_case identifier, `__pascal__` the PascalCase identifier, and `__javapath__` the Java package directory.
 - `.sh` files and files starting with `#!` are written executable (`0755`).
-- Available values: `.Name .Pkg .Snake .Pascal .Module .Description .Author .License .Type .GoVersion .Year`, plus language predicates (`.IsGo`, `.IsPython`, `.IsNode`, `.IsTypeScript`, `.IsDeno`, `.IsBun`, `.IsJava`, `.IsRust`, `.IsGleam`, `.IsZig`, `.IsShell`, `.IsElixir`, `.IsCSharp`, `.IsCPP`, `.IsRuby`, `.IsPHP`, `.IsKotlin`, `.IsSwift`, `.IsOpenTofu`) and `.HasMakefile .NpmName .JavaGroup .JavaPackage .JavaPath`.
+- Available values: `.Name .Pkg .Snake .Pascal .Module .Description .Author .License .Type .GoVersion .Year`, plus language predicates (`.IsGo`, `.IsPython`, `.IsNode`, `.IsTypeScript`, `.IsDeno`, `.IsBun`, `.IsJava`, `.IsRust`, `.IsGleam`, `.IsZig`, `.IsShell`, `.IsElixir`, `.IsCSharp`, `.IsCPP`, `.IsRuby`, `.IsPHP`, `.IsKotlin`, `.IsSwift`, `.IsOpenTofu`, `.IsNodeWeb`) and `.HasMakefile .NpmName .JavaGroup .JavaPackage .JavaPath`.
 - **Whitespace:** `-%>` also removes the *next line's indentation*. In YAML or indented JSON, put the dash on the left (`<%- if … %>`) instead.
 
 ## Add a project type

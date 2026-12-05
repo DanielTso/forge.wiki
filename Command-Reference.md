@@ -1,6 +1,6 @@
 # Command Reference
 
-Output of each command's `--help`, from forge v0.11.0 (22 project types, 13 components).
+Output of each command's `--help`, from forge v0.12.0 (23 project types, 13 components).
 
 ## `forge `
 
@@ -65,7 +65,7 @@ Flags:
   -m, --module string        Go module path; for java/kotlin/php, github.com/<user>/<repo> sets the package or Composer vendor (default: the project name)
       --no-git               do not run git init
   -o, --output string        parent directory in which to create the project (default ".")
-  -t, --type string          project type (go-cli, go-service, go-lib, python, node, rust, typescript, deno, gleam, zig, bun, java, shell, elixir, csharp, cpp, ruby, php, kotlin, swift, opentofu, generic) (default "go-cli")
+  -t, --type string          project type (go-cli, go-service, go-lib, python, node, rust, typescript, deno, gleam, zig, bun, java, shell, elixir, csharp, cpp, ruby, php, kotlin, swift, opentofu, node-web, generic) (default "go-cli")
   -y, --yes                  never prompt; use flags and defaults
 ```
 
@@ -97,7 +97,7 @@ Flags:
   -m, --module string        Go module path; for java/kotlin/php, github.com/<user>/<repo> sets the package or Composer vendor (default: the project name)
       --name string          project name (default: current directory name)
       --no-git               do not run git init
-  -t, --type string          project type (go-cli, go-service, go-lib, python, node, rust, typescript, deno, gleam, zig, bun, java, shell, elixir, csharp, cpp, ruby, php, kotlin, swift, opentofu, generic) (default "go-cli")
+  -t, --type string          project type (go-cli, go-service, go-lib, python, node, rust, typescript, deno, gleam, zig, bun, java, shell, elixir, csharp, cpp, ruby, php, kotlin, swift, opentofu, node-web, generic) (default "go-cli")
   -y, --yes                  never prompt; use flags and defaults
 ```
 
@@ -107,8 +107,9 @@ Flags:
 Add individual components to the project in the current directory. The project
 type is detected from its files (go.mod, pyproject.toml, tsconfig.json, deno.json,
 bun.lock, package.json, Cargo.toml, pom.xml, gleam.toml, build.zig, mix.exs, *.csproj,
-CMakeLists.txt, Gemfile, composer.json, build.gradle.kts, Package.swift, *.tf, *.tofu) unless --type
-is given, so each component is tailored to the language.
+CMakeLists.txt, Gemfile, composer.json, build.gradle.kts, Package.swift, *.tf, *.tofu;
+package.json with src/server.js and public/index.html is node-web) unless --type is
+given, so each component is tailored to the language.
 
 Existing files are never overwritten unless --force is passed; if any would be,
 nothing is written. Run "forge add" with no arguments to list the components.
@@ -200,7 +201,7 @@ Flags:
 
 ## `forge list`
 
-Prints all 22 project types and supported licenses. No flags.
+Prints all 23 project types and supported licenses. No flags.
 
 ## `forge completion`
 
