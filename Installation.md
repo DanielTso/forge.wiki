@@ -18,6 +18,8 @@ brew tap DanielTso/forge https://github.com/DanielTso/forge
 brew install --cask DanielTso/forge/forge
 ```
 
+Use the full name `DanielTso/forge/forge`: Homebrew's own `forge` is an unrelated program.
+
 Update later with `brew upgrade --cask DanielTso/forge/forge`.
 
 ## Option 3: Scoop (Windows)
@@ -40,9 +42,20 @@ F=forge_linux_amd64.deb    # or .rpm / .apk; use arm64 instead of amd64 on ARM
 curl -fsSLO "$U/$F" && curl -fsSLO "$U/checksums.txt" &&
   grep " $F\$" checksums.txt | sha256sum -c - &&
   sudo dpkg -i "$F"
-# Fedora, RHEL, openSUSE: end with  sudo rpm -Uvh --nosignature "$F"   (the packages are unsigned)
-# Alpine, as root:        end with  apk add --allow-untrusted "$F"     (no curl? download with  wget -O "$F" "$U/$F" && wget -O checksums.txt "$U/checksums.txt")
+# Fedora, RHEL, openSUSE: end with  sudo rpm -Uvh "$F"   after a one-time key import (below)
+# Alpine, as root:        end with  apk add "$F"         after a one-time key install (below)
+#                         (no curl? download with  wget -O "$F" "$U/$F" && wget -O checksums.txt "$U/checksums.txt")
 ```
+
+The `.rpm` and `.apk` packages are signed (from v0.11.0). Trust the key once, then install as above:
+
+```sh
+K=https://raw.githubusercontent.com/DanielTso/forge/main/keys
+sudo rpm --import "$K/forge-packages.asc"                                # Fedora, RHEL, openSUSE
+wget -O /etc/apk/keys/forge-packages.rsa.pub "$K/forge-packages.rsa.pub"   # Alpine, as root
+```
+
+The key fingerprints are in [keys/README.md](https://github.com/DanielTso/forge/blob/main/keys/README.md).
 
 To update, run the same commands again: `curl -O` replaces the old download, and `dpkg -i`, `rpm -U` and `apk add` upgrade in place.
 
@@ -110,6 +123,7 @@ forge itself needs nothing else. To *run* the projects it creates you need that 
 | `php` | [PHP](https://www.php.net) 8.4+ (CI uses 8.5) and [Composer](https://getcomposer.org) |
 | `kotlin` | a JDK 25 and [Gradle](https://gradle.org) 9.9 (forge does not generate a Gradle wrapper; install Gradle or run `gradle wrapper`) |
 | `swift` | [Swift](https://www.swift.org) 6.4 (includes SwiftPM, swift-testing and `swift-format`) |
+| `opentofu` | [OpenTofu](https://opentofu.org) 1.6+ (CI uses 1.13), or Terraform |
 | Any `Dockerfile` | Docker |
 
 Next: [Quick Start](Quick-Start)

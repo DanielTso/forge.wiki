@@ -1,6 +1,6 @@
 # Project Types
 
-forge v0.10.0 supports 21 project types. Pick the type with `-t` / `--type` (default `go-cli`), choose from the menu in `forge new`, or run `forge new --guide` to pick by goal.
+forge v0.11.0 supports 22 project types. Pick the type with `-t` / `--type` (default `go-cli`), choose from the menu in `forge new`, or run `forge new --guide` to pick by goal.
 
 | Type | Best for |
 |---|---|
@@ -24,6 +24,7 @@ forge v0.10.0 supports 21 project types. Pick the type with `-t` / `--type` (def
 | [`php`](#php) | A PHP Composer package with PHPUnit and PHPStan. |
 | [`kotlin`](#kotlin) | A Kotlin/JVM app with Gradle Kotlin DSL, JUnit and ktlint. |
 | [`swift`](#swift) | A Swift package with an executable, a library, swift-testing and swift-format. |
+| [`opentofu`](#opentofu) | An OpenTofu/Terraform module with tofu test. |
 | [`generic`](#generic) | Any language, or docs-only projects. |
 
 ## Files every type gets
@@ -880,6 +881,45 @@ my-swift
 ```
 
 **Common commands:** make build · make run · make test · make fmt · make lint · make check
+
+## opentofu
+
+An OpenTofu/Terraform module with tofu test. `variables.tf` declares the inputs (with validation), `main.tf` holds the logic, `outputs.tf` the outputs and `versions.tf` the required OpenTofu version. `tests/greeting.tftest.hcl` runs plan-only `tofu test` checks, so no providers or cloud account are needed. `make check` runs `tofu fmt -check`, `tofu validate` and the tests. With Terraform instead of OpenTofu, run `make check TOFU=terraform`. Careful: `tofu test` applies (creates real resources for) any run without `command = plan`, so keep test runs plan-only unless you mean it. There is no Dockerfile for this type.
+
+```sh
+forge new my-opentofu -t opentofu
+```
+
+```text
+my-opentofu
+├── .github
+│   ├── ISSUE_TEMPLATE
+│   │   └── bug_report.md
+│   ├── workflows
+│   │   └── ci.yml
+│   ├── dependabot.yml
+│   └── pull_request_template.md
+├── docs
+│   ├── README.md
+│   └── architecture.md
+├── tests
+│   └── greeting.tftest.hcl
+├── .editorconfig
+├── .gitignore
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── LICENSE
+├── Makefile
+├── README.md
+├── main.tf
+├── outputs.tf
+├── variables.tf
+└── versions.tf
+
+6 directories, 18 files
+```
+
+**Common commands:** make init · make fmt · make lint · make test · make check
 
 ## generic
 

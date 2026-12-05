@@ -47,6 +47,7 @@ Some actions take a tool version in their `with:` block (or a strategy `matrix`)
 | `ruby-version` | `ruby/setup-ruby` | Reports the newer version as an advisory only |
 | `php-version` | `shivammathur/setup-php` | Reports the newer version as an advisory only |
 | `gradle-version` | `gradle/actions/setup-gradle` | Reports the newer version as an advisory only |
+| `tofu_version` | `opentofu/setup-opentofu` | Reports the newer version as an advisory only (wildcards like `1.13.x` keep their `.x`) |
 
 ```console
 Newer versions available (not changed):

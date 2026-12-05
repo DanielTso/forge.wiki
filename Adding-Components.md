@@ -48,6 +48,7 @@ forge looks at the folder to work out the language:
 | `Package.swift` | `swift` (name read from the manifest) |
 | `Gemfile` alone | `ruby`, only when no other manifest matches (React Native and fastlane repos carry a root `Gemfile` too) |
 | `.shellcheckrc` | `shell` |
+| a top-level `*.tf` or `*.tofu` file | `opentofu`, only when nothing above matches (`*.tfvars` alone does not count) |
 | none of these | `generic` |
 
 So `forge add ci` gives a Python project a workflow that runs ruff, mypy and pytest, and a Rust project one that runs rustfmt, clippy and cargo test. Override detection with `--type`, and the name with `--name`.
@@ -88,4 +89,4 @@ $ forge add dependabot github                # keep deps current + issue/PR temp
 
 - **Nothing is overwritten** unless you pass `--force`. If even one file already exists, forge writes nothing and lists the conflicts.
 - **All-or-nothing:** a typo in any component name (`forge add docs nope`) aborts before anything is written.
-- **Some pieces don't fit some types:** `dockerfile` is refused for `go-lib`, `gleam`, `zig`, `elixir` and `generic` projects; `ci` and `makefile` need a language (not `generic`); `lint` applies to languages with a separate linter config (`go-*`, `rust`, `node`, `typescript`, `shell`, `cpp`, `ruby`, `php`, `swift`; `kotlin` runs ktlint from Gradle and has no separate file).
+- **Some pieces don't fit some types:** `dockerfile` is refused for `go-lib`, `gleam`, `zig`, `elixir`, `opentofu` and `generic` projects; `ci` and `makefile` need a language (not `generic`); `lint` applies to languages with a separate linter config (`go-*`, `rust`, `node`, `typescript`, `shell`, `cpp`, `ruby`, `php`, `swift`; `kotlin` runs ktlint from Gradle and has no separate file).

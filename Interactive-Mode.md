@@ -31,7 +31,7 @@ Project name: 1bad
   invalid project name "1bad": must start with a letter and contain only letters, digits, '.', '_' or '-'
 Project name: good-name
 Choose [1]: 99
-  enter a number between 1 and 21, or a type name
+  enter a number between 1 and 22, or a type name
 ```
 
 ## Example: mix flags and questions

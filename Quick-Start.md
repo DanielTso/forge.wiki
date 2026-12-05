@@ -27,6 +27,7 @@ ruby        Ruby gem with Bundler, Minitest and RuboCop
 php         PHP Composer package (PSR-4, PHPUnit, PHPStan)
 kotlin      Kotlin/JVM app with Gradle Kotlin DSL, JUnit and ktlint
 swift       Swift package: executable + library, swift-testing, swift-format
+opentofu    OpenTofu/Terraform module: variables, outputs, tofu test, tofu fmt
 generic     Language-agnostic project: README, LICENSE, docs/, contributing guides
 
 Licenses: Apache-2.0, BSD-3-Clause, MIT, none
