@@ -13,7 +13,7 @@ git tag -a vX.Y.Z -m "forge vX.Y.Z"
 git push origin vX.Y.Z
 ```
 
-The **Release** workflow builds archives for Linux, macOS and Windows (amd64 and arm64), writes `checksums.txt`, and publishes the GitHub release. `go install github.com/DanielTso/forge@vX.Y.Z` works as soon as the tag is pushed.
+The **Release** workflow builds archives for Linux, macOS and Windows (amd64 and arm64) and `.deb`/`.rpm`/`.apk` packages for Linux, writes `checksums.txt`, publishes the GitHub release and the multi-arch Docker image, and commits the Homebrew cask (`Casks/forge.rb`) and Scoop manifest (`bucket/forge.json`) to `main` (so `git pull` before more work). `go install github.com/DanielTso/forge@vX.Y.Z` works as soon as the tag is pushed.
 
 ## Checking a release
 
@@ -25,7 +25,7 @@ sha256sum -c --ignore-missing checksums.txt
 
 ## Dry run
 
-`make snapshot` builds the full set of archives locally into `dist/` without publishing anything.
+`make snapshot` builds the full set of archives and packages locally into `dist/` without publishing anything.
 
 ## Versioning
 

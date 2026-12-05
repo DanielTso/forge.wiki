@@ -22,13 +22,13 @@ Use WSL, or install make (e.g. `winget install GnuWin32.Make`), or run the under
 Run `make install` first; it creates `.venv` and installs the dev tools there.
 
 ### `forge --version` shows no commit
-Builds from `go install` include the version but not the commit. Release downloads show both, e.g. `forge v0.9.0 (b877ce6)`.
+Builds from `go install` include the version but not the commit. Release downloads show both, e.g. `forge v0.10.0 (b877ce6)`.
 
 ### Can I use forge on an existing project?
 Yes: `forge doctor` audits what's missing or outdated, `forge init` fills the current folder (never overwriting), and `forge add` (or `forge add -i`) adds single pieces.
 
 ### Can I run forge without installing Go or Homebrew?
-Yes: use the official Docker image (`docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/work" -w /work ghcr.io/danieltso/forge ...`) or download a prebuilt binary from [Releases](https://github.com/DanielTso/forge/releases/latest).
+Yes: use Scoop on Windows, a `.deb`/`.rpm`/`.apk` package on Linux (see [Installation](Installation)), the official Docker image (`docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/work" -w /work ghcr.io/danieltso/forge ...`) or download a prebuilt binary from [Releases](https://github.com/DanielTso/forge/releases/latest).
 
 ### Does forge need internet?
 No. The generated projects' tools (npm, pip, cargo, Docker) may download dependencies when you use them.
