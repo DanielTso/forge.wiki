@@ -1,6 +1,6 @@
 # Project Types
 
-forge v0.8.0 supports 17 project types. Pick the type with `-t` / `--type` (default `go-cli`), choose from the menu in `forge new`, or run `forge new --guide` to pick by goal.
+forge v0.8.1 supports 17 project types. Pick the type with `-t` / `--type` (default `go-cli`), choose from the menu in `forge new`, or run `forge new --guide` to pick by goal.
 
 | Type | Best for |
 |---|---|
@@ -18,7 +18,7 @@ forge v0.8.0 supports 17 project types. Pick the type with `-t` / `--type` (defa
 | [`zig`](#zig) | Zig, a fast systems language and a modern alternative to C. |
 | [`shell`](#shell) | A POSIX/Bash command-line script with tests and linting. |
 | [`elixir`](#elixir) | An Elixir Mix project with ExUnit tests. |
-| [`csharp`](#csharp) | A .NET 9 C# project with xUnit tests. |
+| [`csharp`](#csharp) | A .NET 10 C# project with xUnit tests. |
 | [`cpp`](#cpp) | A C++20 CMake project with CTest and clang-format. |
 | [`generic`](#generic) | Any language, or docs-only projects. |
 
@@ -532,7 +532,7 @@ my-zig
 
 ## shell
 
-A POSIX/Bash command-line script with tests and linting. `bin/<name>` is the CLI script (`set -euo pipefail`); `tests/<name>.bats` runs automated Bats tests. Includes `.shellcheckrc` for ShellCheck and `shfmt` formatting rules.
+A POSIX/Bash command-line script with tests and linting. `bin/<name>` is the CLI script (strict mode with `set -euo pipefail` applies only when it is executed, so tests can source it); `tests/<name>.bats` runs automated Bats tests. `make lint` runs ShellCheck and `shfmt -d`.
 
 ```sh
 forge new my-shell -t shell
@@ -610,7 +610,7 @@ my-elixir
 
 ## csharp
 
-A .NET 9 C# project with xUnit tests. `src/<Pascal>/` holds `Program.cs` and `Greeter.cs`, `tests/<Pascal>.Tests/` runs xUnit tests, and `<Pascal>.sln` ties the solution together. Includes NuGet Dependabot and `dotnet format`.
+A .NET 10 C# project with xUnit tests. `src/<Pascal>/` holds `Program.cs` and `Greeter.cs`, `tests/<Pascal>.Tests/` runs xUnit tests, and `<Pascal>.slnx` ties the solution together. Includes NuGet Dependabot; `make check` runs `dotnet format --verify-no-changes` and then the tests.
 
 ```sh
 forge new my-csharp -t csharp
@@ -643,7 +643,7 @@ my-csharp
 ├── CONTRIBUTING.md
 ├── LICENSE
 ├── Makefile
-├── MyCsharp.sln
+├── MyCsharp.slnx
 └── README.md
 
 9 directories, 19 files
@@ -653,7 +653,7 @@ my-csharp
 
 ## cpp
 
-A C++20 CMake project with CTest and clang-format. `include/<snake>/greeter.hpp` and `src/` hold the library and executable, `tests/greeter_test.cpp` runs via CTest, and `CMakePresets.json` configures the `default` preset.
+A C++20 CMake project with CTest and clang-format. `include/<snake>/greeter.hpp` and `src/` hold the library and executable, `tests/greeter_test.cpp` runs via CTest, and `CMakePresets.json` configures the `default` (Debug) preset. `make check` verifies formatting with `clang-format` and then runs the tests.
 
 ```sh
 forge new my-cpp -t cpp

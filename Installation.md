@@ -77,8 +77,8 @@ forge itself needs nothing else. To *run* the projects it creates you need that 
 | `gleam` | [Gleam](https://gleam.run) and Erlang/OTP |
 | `zig` | [Zig](https://ziglang.org) 0.17.1 |
 | `shell` | Bash, [ShellCheck](https://www.shellcheck.net), [shfmt](https://github.com/mvdan/sh), and [bats-core](https://github.com/bats-core/bats-core) |
-| `elixir` | [Elixir](https://elixir-lang.org) 1.18+ and Erlang/OTP 28 |
-| `csharp` | [.NET 9 SDK](https://dotnet.microsoft.com) |
+| `elixir` | [Elixir](https://elixir-lang.org) 1.20+ and Erlang/OTP 28 |
+| `csharp` | [.NET 10 SDK](https://dotnet.microsoft.com) |
 | `cpp` | C++20 compiler, [CMake](https://cmake.org) (with CTest), and `clang-format` |
 | Any `Dockerfile` | Docker |
 

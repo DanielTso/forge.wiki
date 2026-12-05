@@ -22,7 +22,7 @@ Use WSL, or install make (e.g. `winget install GnuWin32.Make`), or run the under
 Run `make install` first; it creates `.venv` and installs the dev tools there.
 
 ### `forge --version` shows no commit
-Builds from `go install` include the version but not the commit. Release downloads show both, e.g. `forge v0.8.0 (b877ce6)`.
+Builds from `go install` include the version but not the commit. Release downloads show both, e.g. `forge v0.8.1 (b877ce6)`.
 
 ### Can I use forge on an existing project?
 Yes: `forge doctor` audits what's missing or outdated, `forge init` fills the current folder (never overwriting), and `forge add` (or `forge add -i`) adds single pieces.
