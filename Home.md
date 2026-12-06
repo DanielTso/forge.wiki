@@ -15,7 +15,7 @@ ok   github.com/you/todo-app/internal/app   coverage: 100.0% of statements
 |---|---|
 | Install forge | [Installation](Installation) |
 | Make your first project in 5 minutes | [Quick Start](Quick-Start) |
-| Choose between 29 project types (Go, Go web apps with htmx, Python, FastAPI, Django, TypeScript, Next.js, Node web apps, Deno, Bun, Java, Rust, Gleam, Zig, Shell, Elixir, C#, C++, Ruby, PHP, Kotlin, Swift, Haskell, Lua, OpenTofu…) | [Project Types](Project-Types) |
+| Choose between 30 project types (Go, Go web apps with htmx, Python, FastAPI, Django, TypeScript, Next.js, Node web apps, Deno, Bun, Java, Rust, Gleam, Zig, Shell, Elixir, C#, C++, Ruby, PHP, Kotlin, Swift, Haskell, OCaml, Lua, OpenTofu…) | [Project Types](Project-Types) |
 | Add CI, Dockerfile, `AGENTS.md` or a license to an existing project | [Adding Components](Adding-Components) |
 | Audit a project (`forge doctor`) or update CI and Dockerfiles (`forge upgrade`) | [Upgrading Projects](Upgrading-Projects) |
 | Build with Claude Code, Codex, OpenCode, Antigravity, Gemini CLI, Copilot or Cursor (`forge mcp`, `AGENTS.md`) | [Using forge with AI](Using-forge-with-AI) |
@@ -32,4 +32,4 @@ ok   github.com/you/todo-app/internal/app   coverage: 100.0% of statements
 - **Dependabot**, which opens weekly pull requests to keep dependencies and CI up to date.
 - **Docs and housekeeping**: README, LICENSE (MIT, Apache-2.0 or BSD-3-Clause), CHANGELOG, CONTRIBUTING, `.gitignore`, `.editorconfig`, issue and PR templates.
 
-All of this is tested: forge's test suite generates all 29 project types and runs each language's real tools on it (golangci-lint, ruff, mypy, pytest, `node --test`, cargo fmt, clippy, shellcheck, bats, mix test, dotnet test, ctest, `bundle exec rake test`, RuboCop, PHPUnit, PHPStan, `gradle check` (ktlint), `swift test`, `swift format`, busted, luacheck, StyLua, `cabal test` (hspec), HLint, Ormolu, `tofu test`, and more). A separate Docker test builds and runs every generated Dockerfile.
+All of this is tested: forge's test suite generates all 30 project types and runs each language's real tools on it (golangci-lint, ruff, mypy, pytest, `node --test`, cargo fmt, clippy, shellcheck, bats, mix test, dotnet test, ctest, `bundle exec rake test`, RuboCop, PHPUnit, PHPStan, `gradle check` (ktlint), `swift test`, `swift format`, busted, luacheck, StyLua, `cabal test` (hspec), HLint, Ormolu, `dune test` (alcotest), ocamlformat, `opam lint`, `tofu test`, and more). A separate Docker test builds and runs every generated Dockerfile.

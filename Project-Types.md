@@ -1,6 +1,6 @@
 # Project Types
 
-forge v0.17.0 supports 29 project types. Pick the type with `-t` / `--type` (default `go-cli`), choose from the menu in `forge new`, or run `forge new --guide` to pick by goal.
+forge v0.18.0 supports 30 project types. Pick the type with `-t` / `--type` (default `go-cli`), choose from the menu in `forge new`, or run `forge new --guide` to pick by goal.
 
 | Type | Best for |
 |---|---|
@@ -32,6 +32,7 @@ forge v0.17.0 supports 29 project types. Pick the type with `-t` / `--type` (def
 | [`opentofu`](#opentofu) | An OpenTofu/Terraform module with tofu test. |
 | [`lua`](#lua) | A Lua module and command, packaged with LuaRocks. |
 | [`haskell`](#haskell) | A Haskell library and command in one Cabal package. |
+| [`ocaml`](#ocaml) | An OCaml library and command built with dune. |
 | [`generic`](#generic) | Any language, or docs-only projects. |
 
 ## Files every type gets
@@ -1274,6 +1275,52 @@ my-haskell
 
 **Common commands:** `make install`, `make test`, `make run`, `make check`
 
+## ocaml
+
+An OCaml library and command built with dune. `lib/<snake>.ml` is the library (dune wraps it as module `<Snake>`), `lib/<snake>.mli` its interface, `bin/main.ml` the command and `test/test_<snake>.ml` the alcotest tests. `<name>.opam` (lowercase, with `.` turned into `-`, as opam requires) lists the dependencies; `dune-project` sets the dune version and formats only OCaml code. dune's default dev profile turns warnings into errors, ocamlformat (version in `.ocamlformat`) checks the formatting and `opam lint` the opam file. CI builds and tests on OCaml 4.14, 5.4 and 5.5 and lints with setup-ocaml's lint-fmt and lint-opam. `forge add dockerfile` builds with `ocaml/opam` and runs the binary on `debian:13-slim`.
+
+```sh
+forge new my-ocaml -t ocaml
+```
+
+```text
+my-ocaml
+├── .github
+│   ├── ISSUE_TEMPLATE
+│   │   └── bug_report.md
+│   ├── workflows
+│   │   └── ci.yml
+│   ├── dependabot.yml
+│   └── pull_request_template.md
+├── bin
+│   ├── dune
+│   └── main.ml
+├── docs
+│   ├── README.md
+│   └── architecture.md
+├── lib
+│   ├── dune
+│   ├── my_ocaml.ml
+│   └── my_ocaml.mli
+├── test
+│   ├── dune
+│   └── test_my_ocaml.ml
+├── .editorconfig
+├── .gitignore
+├── .ocamlformat
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── LICENSE
+├── Makefile
+├── README.md
+├── dune-project
+└── my-ocaml.opam
+
+8 directories, 23 files
+```
+
+**Common commands:** `make install`, `make test`, `make run`, `make check`
+
 ## generic
 
 Any language, or docs-only projects. Only the shared, language-neutral files. Use it for documentation repos, or languages forge has no template for yet.
@@ -1304,4 +1351,4 @@ my-generic
 
 **Common commands:** (no Makefile)
 
-To add a Dockerfile to `go-cli`, `python`, `node`, `typescript`, `deno`, `bun`, `java`, `rust`, `shell`, `csharp`, `cpp`, `ruby`, `php`, `kotlin`, `swift`, `haskell` or `lua` projects: `forge add dockerfile` (`go-service`, `go-web`, `node-web`, `nextjs`, `fastapi` and `django` already include one). See [Adding Components](Adding-Components).
+To add a Dockerfile to `go-cli`, `python`, `node`, `typescript`, `deno`, `bun`, `java`, `rust`, `shell`, `csharp`, `cpp`, `ruby`, `php`, `kotlin`, `swift`, `haskell`, `ocaml` or `lua` projects: `forge add dockerfile` (`go-service`, `go-web`, `node-web`, `nextjs`, `fastapi` and `django` already include one). See [Adding Components](Adding-Components).
