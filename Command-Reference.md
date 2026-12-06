@@ -1,6 +1,6 @@
 # Command Reference
 
-Output of each command's `--help`, from forge v0.13.0 (25 project types, 13 components).
+Output of each command's `--help`, from forge v0.14.0 (26 project types, 13 components).
 
 ## `forge `
 
@@ -65,7 +65,7 @@ Flags:
   -m, --module string        Go module path; for java/kotlin/php, github.com/<user>/<repo> sets the package or Composer vendor (default: the project name)
       --no-git               do not run git init
   -o, --output string        parent directory in which to create the project (default ".")
-  -t, --type string          project type (go-cli, go-service, go-lib, python, node, rust, typescript, deno, gleam, zig, bun, java, shell, elixir, csharp, cpp, ruby, php, kotlin, swift, opentofu, node-web, nextjs, fastapi, generic) (default "go-cli")
+  -t, --type string          project type (go-cli, go-service, go-lib, python, node, rust, typescript, deno, gleam, zig, bun, java, shell, elixir, csharp, cpp, ruby, php, kotlin, swift, opentofu, node-web, nextjs, fastapi, django, generic) (default "go-cli")
   -y, --yes                  never prompt; use flags and defaults
 ```
 
@@ -97,7 +97,7 @@ Flags:
   -m, --module string        Go module path; for java/kotlin/php, github.com/<user>/<repo> sets the package or Composer vendor (default: the project name)
       --name string          project name (default: current directory name)
       --no-git               do not run git init
-  -t, --type string          project type (go-cli, go-service, go-lib, python, node, rust, typescript, deno, gleam, zig, bun, java, shell, elixir, csharp, cpp, ruby, php, kotlin, swift, opentofu, node-web, nextjs, fastapi, generic) (default "go-cli")
+  -t, --type string          project type (go-cli, go-service, go-lib, python, node, rust, typescript, deno, gleam, zig, bun, java, shell, elixir, csharp, cpp, ruby, php, kotlin, swift, opentofu, node-web, nextjs, fastapi, django, generic) (default "go-cli")
   -y, --yes                  never prompt; use flags and defaults
 ```
 
@@ -110,7 +110,8 @@ bun.lock, package.json, Cargo.toml, pom.xml, gleam.toml, build.zig, mix.exs, *.c
 CMakeLists.txt, Gemfile, composer.json, build.gradle.kts, Package.swift, *.tf, *.tofu;
 package.json with src/server.js and public/index.html is node-web, with next.config.*
 or a next dependency nextjs; pyproject.toml with [tool.fastapi] or a fastapi
-dependency is fastapi) unless --type is given, so each component is tailored to it.
+dependency is fastapi; a Django manage.py is django) unless --type is given, so each
+component is tailored to it.
 
 Existing files are never overwritten unless --force is passed; if any would be,
 nothing is written. "agents" writes AGENTS.md and a CLAUDE.md that imports it; an
@@ -204,7 +205,7 @@ Flags:
 
 ## `forge list`
 
-Prints all 25 project types and supported licenses. No flags.
+Prints all 26 project types and supported licenses. No flags.
 
 ## `forge completion`
 

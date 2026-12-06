@@ -31,6 +31,7 @@ opentofu    OpenTofu/Terraform module: variables, outputs, tofu test, tofu fmt
 node-web    Node.js web app: HTML/CSS/JS frontend + zero-dependency node:http backend, Dockerfile
 nextjs      Next.js app (App Router, React, TypeScript, route handlers, Vitest, ESLint, Dockerfile)
 fastapi     FastAPI web API (src layout, pydantic models, pytest TestClient, ruff, mypy, Dockerfile)
+django      Django web app (templates, admin, JSON API, pytest-django, ruff, mypy, Dockerfile)
 generic     Language-agnostic project: README, LICENSE, docs/, contributing guides
 
 Licenses: Apache-2.0, BSD-3-Clause, MIT, none

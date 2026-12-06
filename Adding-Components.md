@@ -30,6 +30,7 @@ forge looks at the folder to work out the language:
 |---|---|
 | `go.mod` and a `cmd/` folder (or root `main.go`) | `go-cli` (the project name comes from `cmd/<name>` if there's one, or module base) |
 | `go.mod`, no `cmd/` or root `main.go` | `go-lib` |
+| `manage.py` that sets `DJANGO_SETTINGS_MODULE` | `django` (name from `[project]` in `pyproject.toml`, else the settings package; forge also reads the settings package, such as `config`, for the Dockerfile) |
 | `pyproject.toml` with `[tool.fastapi]` or a `fastapi` dependency | `fastapi` (name read from `[project]`) |
 | `pyproject.toml` | `python` (name read from `[project]`) |
 | `deno.json` or `deno.jsonc` | `deno` (name read from `"name"`) |

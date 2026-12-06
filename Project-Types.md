@@ -1,6 +1,6 @@
 # Project Types
 
-forge v0.13.0 supports 25 project types. Pick the type with `-t` / `--type` (default `go-cli`), choose from the menu in `forge new`, or run `forge new --guide` to pick by goal.
+forge v0.14.0 supports 26 project types. Pick the type with `-t` / `--type` (default `go-cli`), choose from the menu in `forge new`, or run `forge new --guide` to pick by goal.
 
 | Type | Best for |
 |---|---|
@@ -9,6 +9,7 @@ forge v0.13.0 supports 25 project types. Pick the type with `-t` / `--type` (def
 | [`go-lib`](#go-lib) | A reusable Go package for other programs to import. |
 | [`python`](#python) | A Python package with a command-line entry point. |
 | [`fastapi`](#fastapi) | A Python web API with FastAPI. |
+| [`django`](#django) | A Django web app: server-rendered pages, the admin site and a JSON API. |
 | [`node-web`](#node-web) | A web app: HTML/CSS/JS frontend plus a Node.js backend. |
 | [`nextjs`](#nextjs) | A Next.js web app: React pages plus API routes, in TypeScript. |
 | [`node`](#node) | A Node.js command-line tool or library (ES modules). |
@@ -255,6 +256,61 @@ my-fastapi
 ```
 
 **Common commands:** make install · make dev · make test · make check · make run · make docker
+
+## django
+
+A Django web app: server-rendered pages, the admin site and a JSON API. `manage.py` is Django's command-line tool. `<name>/settings.py` reads what differs in production from `DJANGO_*` environment variables (secret key, debug, allowed hosts); `urls.py` maps `/`, `/api/greeting`, `/healthz` and `/admin/` to the views in `views.py`, and the page is a template in `<name>/templates/`. Logic without HTTP lives in `greeting.py`. WhiteNoise serves the CSS in `<name>/static/`. `tests/test_app.py` uses pytest-django's test client; ruff and strict mypy (django-stubs) check the code, and `make check` also runs Django's system check and fails on missing migrations. The Dockerfile collects static files, migrates the SQLite database and serves with gunicorn on port 8000 as `nobody`; it needs `DJANGO_SECRET_KEY`. Run `make install`, then `make dev` and open http://localhost:8000 (`make superuser` creates an admin login).
+
+```sh
+forge new my-django -t django
+```
+
+```text
+my-django
+├── .github
+│   ├── ISSUE_TEMPLATE
+│   │   └── bug_report.md
+│   ├── workflows
+│   │   └── ci.yml
+│   ├── dependabot.yml
+│   └── pull_request_template.md
+├── docs
+│   ├── README.md
+│   └── architecture.md
+├── my_django
+│   ├── static
+│   │   └── my_django
+│   │       └── style.css
+│   ├── templates
+│   │   └── my_django
+│   │       └── index.html
+│   ├── __init__.py
+│   ├── asgi.py
+│   ├── greeting.py
+│   ├── middleware.py
+│   ├── settings.py
+│   ├── urls.py
+│   ├── views.py
+│   └── wsgi.py
+├── tests
+│   ├── conftest.py
+│   └── test_app.py
+├── .dockerignore
+├── .editorconfig
+├── .gitignore
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── Dockerfile
+├── LICENSE
+├── Makefile
+├── README.md
+├── manage.py
+└── pyproject.toml
+
+11 directories, 29 files
+```
+
+**Common commands:** make install · make dev · make test · make check · make migrations · make migrate · make superuser · make docker
 
 ## node-web
 
@@ -1106,4 +1162,4 @@ my-generic
 
 **Common commands:** (no Makefile)
 
-To add a Dockerfile to `go-cli`, `python`, `node`, `typescript`, `deno`, `bun`, `java`, `rust`, `shell`, `csharp`, `cpp`, `ruby`, `php`, `kotlin` or `swift` projects: `forge add dockerfile` (`go-service`, `node-web`, `nextjs` and `fastapi` already include one). See [Adding Components](Adding-Components).
+To add a Dockerfile to `go-cli`, `python`, `node`, `typescript`, `deno`, `bun`, `java`, `rust`, `shell`, `csharp`, `cpp`, `ruby`, `php`, `kotlin` or `swift` projects: `forge add dockerfile` (`go-service`, `node-web`, `nextjs`, `fastapi` and `django` already include one). See [Adding Components](Adding-Components).
