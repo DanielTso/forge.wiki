@@ -1,6 +1,6 @@
 # Project Types
 
-forge v0.19.0 supports 31 project types. Pick the type with `-t` / `--type` (default `go-cli`), choose from the menu in `forge new`, or run `forge new --guide` to pick by goal.
+forge v0.20.0 supports 32 project types. Pick the type with `-t` / `--type` (default `go-cli`), choose from the menu in `forge new`, or run `forge new --guide` to pick by goal.
 
 | Type | Best for |
 |---|---|
@@ -34,6 +34,7 @@ forge v0.19.0 supports 31 project types. Pick the type with `-t` / `--type` (def
 | [`haskell`](#haskell) | A Haskell library and command in one Cabal package. |
 | [`ocaml`](#ocaml) | An OCaml library and command built with dune. |
 | [`nim`](#nim) | A Nim library and command in one module, packaged with nimble. |
+| [`odin`](#odin) | An Odin command and its library code in one package. |
 | [`generic`](#generic) | Any language, or docs-only projects. |
 
 ## Files every type gets
@@ -1362,6 +1363,44 @@ my-nim
 
 **Common commands:** `make test`, `make run`, `make check`
 
+## odin
+
+An Odin command and its library code in one package. `src/greeting.odin` holds the library code and `src/main.odin` the command, one package named after the snake_case name (an Odin package is a folder); the command is built to `bin/<name>`. `tests/greeting_test.odin` is a `core:testing` package of its own that imports `src` as `lib`. `make lint` runs `odin check -vet -strict-style` (an unused import or variable is an error) and compares every file with odinfmt's output. Odin has no package manager and tags a release every month (`dev-YYYY-MM`): CI installs the pinned release with `laytan/setup-odin`. `forge add dockerfile` downloads that release (checksum-verified), builds with clang on `debian:13-slim` and runs the binary as a non-root user.
+
+```sh
+forge new my-odin -t odin
+```
+
+```text
+my-odin
+├── .github
+│   ├── ISSUE_TEMPLATE
+│   │   └── bug_report.md
+│   ├── workflows
+│   │   └── ci.yml
+│   ├── dependabot.yml
+│   └── pull_request_template.md
+├── docs
+│   ├── README.md
+│   └── architecture.md
+├── src
+│   ├── greeting.odin
+│   └── main.odin
+├── tests
+│   └── greeting_test.odin
+├── .editorconfig
+├── .gitignore
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── LICENSE
+├── Makefile
+└── README.md
+
+7 directories, 16 files
+```
+
+**Common commands:** `make test`, `make run`, `make check`
+
 ## generic
 
 Any language, or docs-only projects. Only the shared, language-neutral files. Use it for documentation repos, or languages forge has no template for yet.
@@ -1392,4 +1431,4 @@ my-generic
 
 **Common commands:** (no Makefile)
 
-To add a Dockerfile to `go-cli`, `python`, `node`, `typescript`, `deno`, `bun`, `java`, `rust`, `shell`, `csharp`, `cpp`, `ruby`, `php`, `kotlin`, `swift`, `haskell`, `ocaml`, `nim` or `lua` projects: `forge add dockerfile` (`go-service`, `go-web`, `node-web`, `nextjs`, `fastapi` and `django` already include one). See [Adding Components](Adding-Components).
+To add a Dockerfile to `go-cli`, `python`, `node`, `typescript`, `deno`, `bun`, `java`, `rust`, `shell`, `csharp`, `cpp`, `ruby`, `php`, `kotlin`, `swift`, `haskell`, `ocaml`, `nim`, `odin` or `lua` projects: `forge add dockerfile` (`go-service`, `go-web`, `node-web`, `nextjs`, `fastapi` and `django` already include one). See [Adding Components](Adding-Components).

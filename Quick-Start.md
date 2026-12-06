@@ -37,6 +37,7 @@ lua         Lua module and command (LuaRocks rockspec, busted, luacheck, StyLua,
 haskell     Haskell library and command (Cabal, hspec, HLint, Ormolu, CI on GHC 9.10-9.14)
 ocaml       OCaml library and command (dune, opam, alcotest, ocamlformat, CI on OCaml 4.14-5.5)
 nim         Nim library and command (nimble, unittest, nimpretty, styleCheck, CI on Nim 2.2-2.4)
+odin        Odin command and package (odin build, core:testing, odin check -vet, odinfmt, CI)
 generic     Language-agnostic project: README, LICENSE, docs/, contributing guides
 
 Licenses: Apache-2.0, BSD-3-Clause, MIT, none

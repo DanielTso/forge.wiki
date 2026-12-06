@@ -1,6 +1,6 @@
 # Command Reference
 
-Output of each command's `--help`, from forge v0.19.0 (31 project types, 13 components).
+Output of each command's `--help`, from forge v0.20.0 (32 project types, 13 components).
 
 ## `forge `
 
@@ -65,7 +65,7 @@ Flags:
   -m, --module string        Go module path; for java/kotlin/php, github.com/<user>/<repo> sets the package or Composer vendor (default: the project name)
       --no-git               do not run git init
   -o, --output string        parent directory in which to create the project (default ".")
-  -t, --type string          project type (go-cli, go-service, go-lib, python, node, rust, typescript, deno, gleam, zig, bun, java, shell, elixir, csharp, cpp, ruby, php, kotlin, swift, opentofu, node-web, nextjs, fastapi, django, go-web, lua, haskell, ocaml, nim, generic) (default "go-cli")
+  -t, --type string          project type (go-cli, go-service, go-lib, python, node, rust, typescript, deno, gleam, zig, bun, java, shell, elixir, csharp, cpp, ruby, php, kotlin, swift, opentofu, node-web, nextjs, fastapi, django, go-web, lua, haskell, ocaml, nim, odin, generic) (default "go-cli")
   -y, --yes                  never prompt; use flags and defaults
 ```
 
@@ -97,7 +97,7 @@ Flags:
   -m, --module string        Go module path; for java/kotlin/php, github.com/<user>/<repo> sets the package or Composer vendor (default: the project name)
       --name string          project name (default: current directory name)
       --no-git               do not run git init
-  -t, --type string          project type (go-cli, go-service, go-lib, python, node, rust, typescript, deno, gleam, zig, bun, java, shell, elixir, csharp, cpp, ruby, php, kotlin, swift, opentofu, node-web, nextjs, fastapi, django, go-web, lua, haskell, ocaml, nim, generic) (default "go-cli")
+  -t, --type string          project type (go-cli, go-service, go-lib, python, node, rust, typescript, deno, gleam, zig, bun, java, shell, elixir, csharp, cpp, ruby, php, kotlin, swift, opentofu, node-web, nextjs, fastapi, django, go-web, lua, haskell, ocaml, nim, odin, generic) (default "go-cli")
   -y, --yes                  never prompt; use flags and defaults
 ```
 
@@ -108,7 +108,8 @@ Add individual components to the project in the current directory. The project
 type is detected from its files (go.mod, pyproject.toml, tsconfig.json, deno.json,
 bun.lock, package.json, Cargo.toml, pom.xml, gleam.toml, build.zig, mix.exs, *.csproj,
 CMakeLists.txt, Gemfile, composer.json, build.gradle.kts, Package.swift, *.cabal,
-cabal.project, dune-project, *.nimble, *.rockspec, .luacheckrc, *.tf, *.tofu;
+cabal.project, dune-project, *.nimble, *.rockspec, .luacheckrc, *.odin files in src/ or the
+project folder, *.tf, *.tofu;
 package.json with src/server.js and public/index.html is node-web, with next.config.*
 or a next dependency nextjs; pyproject.toml with [tool.fastapi] or a fastapi
 dependency is fastapi; a Django manage.py is django) unless --type is given, so each
@@ -206,7 +207,7 @@ Flags:
 
 ## `forge list`
 
-Prints all 31 project types and supported licenses. No flags.
+Prints all 32 project types and supported licenses. No flags.
 
 ## `forge completion`
 

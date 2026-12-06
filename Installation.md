@@ -161,6 +161,7 @@ forge itself needs nothing else. To *run* the projects it creates you need that 
 | `haskell` | [GHC](https://www.haskell.org/ghc/) 9.10+ and [cabal](https://www.haskell.org/cabal/) (both from [GHCup](https://www.haskell.org/ghcup/)); [HLint](https://github.com/ndmitchell/hlint) and [Ormolu](https://github.com/tweag/ormolu) for `make check` |
 | `ocaml` | OCaml 4.14+ and [opam](https://opam.ocaml.org/doc/Install.html) with an active switch (`eval $(opam env)`); `make install` adds dune, alcotest and ocamlformat |
 | `nim` | [Nim](https://nim-lang.org/install.html) 2.2+ with nimble (nimpretty comes with Nim) |
+| `odin` | The [Odin compiler](https://odin-lang.org/docs/install/) and clang (its linker); `make lint` also needs `odinfmt` from [ols](https://github.com/DanielGavin/ols) |
 | `lua` | [Lua](https://www.lua.org) 5.1+ or LuaJIT, [LuaRocks](https://luarocks.org) (`make install` adds busted and luacheck) and [StyLua](https://github.com/JohnnyMorganz/StyLua) |
 | Any `Dockerfile` | Docker |
 
