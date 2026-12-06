@@ -158,6 +158,7 @@ forge itself needs nothing else. To *run* the projects it creates you need that 
 | `kotlin` | a JDK 25 and [Gradle](https://gradle.org) 9.9 (forge does not generate a Gradle wrapper; install Gradle or run `gradle wrapper`) |
 | `swift` | [Swift](https://www.swift.org) 6.4 (includes SwiftPM, swift-testing and `swift-format`) |
 | `opentofu` | [OpenTofu](https://opentofu.org) 1.6+ (CI uses 1.13), or Terraform |
+| `haskell` | [GHC](https://www.haskell.org/ghc/) 9.10+ and [cabal](https://www.haskell.org/cabal/) (both from [GHCup](https://www.haskell.org/ghcup/)); [HLint](https://github.com/ndmitchell/hlint) and [Ormolu](https://github.com/tweag/ormolu) for `make check` |
 | `lua` | [Lua](https://www.lua.org) 5.1+ or LuaJIT, [LuaRocks](https://luarocks.org) (`make install` adds busted and luacheck) and [StyLua](https://github.com/JohnnyMorganz/StyLua) |
 | Any `Dockerfile` | Docker |
 

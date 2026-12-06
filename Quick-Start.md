@@ -34,6 +34,7 @@ fastapi     FastAPI web API (src layout, pydantic models, pytest TestClient, ruf
 django      Django web app (templates, admin, JSON API, pytest-django, ruff, mypy, Dockerfile)
 go-web      Go web app: html/template pages + htmx, embedded assets, Dockerfile
 lua         Lua module and command (LuaRocks rockspec, busted, luacheck, StyLua, CI)
+haskell     Haskell library and command (Cabal, hspec, HLint, Ormolu, CI on GHC 9.10-9.14)
 generic     Language-agnostic project: README, LICENSE, docs/, contributing guides
 
 Licenses: Apache-2.0, BSD-3-Clause, MIT, none

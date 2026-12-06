@@ -50,6 +50,8 @@ Some actions take a tool version in their `with:` block (or a strategy `matrix`)
 | `tofu_version` | `opentofu/setup-opentofu` | Reports the newer version as an advisory only (wildcards like `1.13.x` keep their `.x`) |
 | `luaVersion` | `leafo/gh-actions-lua` | Reports the newer version as an advisory only (a matrix expression is left alone) |
 | `version` | `JohnnyMorganz/stylua-action` | Reports the newer version as an advisory only: a new StyLua can reformat code |
+| `version` | `haskell-actions/hlint-setup` | Reports the newer version as an advisory only: a new HLint can add hints |
+| `version` | `haskell-actions/run-ormolu` | Reports the newer version as an advisory only: a new Ormolu can format differently |
 
 ```console
 Newer versions available (not changed):
@@ -65,7 +67,7 @@ Newer versions available (not changed):
 | `golang`, `denoland/deno`, `oven/bun` | Updated within the same major version |
 | `python`, `node`, `eclipse-temurin`, `maven` | Reported as advisories only (major/minor bumps can need code or dependency changes) |
 | `alpine`, `debian` (`-slim`; codenames such as `bookworm` and `trixie` are understood), `mcr.microsoft.com/dotnet/sdk`, `mcr.microsoft.com/dotnet/runtime` | Reported as advisories only |
-| `ruby` (`-slim`), `php` (`-cli`), `swift` (with or without `-slim`) | Reported as advisories only |
+| `ruby` (`-slim`), `php` (`-cli`), `swift` (with or without `-slim`), `haskell` (`-slim-bookworm`) | Reported as advisories only |
 | `gradle` (tags like `9.9.3-jdk25`: the Gradle version is tracked and the `-jdkNN` part is kept) | Reported as advisories only |
 
 `composer:2`, `rust:1` and `gcr.io/distroless/*` are not tracked (floating major tag, or the Debian version is in the image name).

@@ -1,6 +1,6 @@
 # Project Types
 
-forge v0.16.0 supports 28 project types. Pick the type with `-t` / `--type` (default `go-cli`), choose from the menu in `forge new`, or run `forge new --guide` to pick by goal.
+forge v0.17.0 supports 29 project types. Pick the type with `-t` / `--type` (default `go-cli`), choose from the menu in `forge new`, or run `forge new --guide` to pick by goal.
 
 | Type | Best for |
 |---|---|
@@ -31,6 +31,7 @@ forge v0.16.0 supports 28 project types. Pick the type with `-t` / `--type` (def
 | [`swift`](#swift) | A Swift package with an executable, a library, swift-testing and swift-format. |
 | [`opentofu`](#opentofu) | An OpenTofu/Terraform module with tofu test. |
 | [`lua`](#lua) | A Lua module and command, packaged with LuaRocks. |
+| [`haskell`](#haskell) | A Haskell library and command in one Cabal package. |
 | [`generic`](#generic) | Any language, or docs-only projects. |
 
 ## Files every type gets
@@ -1231,6 +1232,48 @@ my-lua
 
 **Common commands:** `make install`, `make test`, `make run`, `make check`, `make rock`
 
+## haskell
+
+A Haskell library and command in one Cabal package. `src/<Pascal>.hs` is the library module, `app/Main.hs` the command and `test/Main.hs` the hspec tests. `<name>.cabal` (with `.`/`_` turned into `-`, as Cabal requires) describes all three, uses the GHC2021 language edition and turns on `-Wall` and `-Wunused-packages`; `cabal.project` builds the tests too. HLint (CI fails on any hint) and Ormolu check the code, `cabal check` the package description. CI builds and tests on GHC 9.10, 9.12 and 9.14 and caches the cabal store. `forge add dockerfile` builds with the official `haskell` image and runs the binary on `debian:13-slim`.
+
+```sh
+forge new my-haskell -t haskell
+```
+
+```text
+my-haskell
+├── .github
+│   ├── ISSUE_TEMPLATE
+│   │   └── bug_report.md
+│   ├── workflows
+│   │   └── ci.yml
+│   ├── dependabot.yml
+│   └── pull_request_template.md
+├── app
+│   └── Main.hs
+├── docs
+│   ├── README.md
+│   └── architecture.md
+├── src
+│   └── MyHaskell.hs
+├── test
+│   └── Main.hs
+├── .editorconfig
+├── .gitignore
+├── .hlint.yaml
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── LICENSE
+├── Makefile
+├── README.md
+├── cabal.project
+└── my-haskell.cabal
+
+8 directories, 19 files
+```
+
+**Common commands:** `make install`, `make test`, `make run`, `make check`
+
 ## generic
 
 Any language, or docs-only projects. Only the shared, language-neutral files. Use it for documentation repos, or languages forge has no template for yet.
@@ -1261,4 +1304,4 @@ my-generic
 
 **Common commands:** (no Makefile)
 
-To add a Dockerfile to `go-cli`, `python`, `node`, `typescript`, `deno`, `bun`, `java`, `rust`, `shell`, `csharp`, `cpp`, `ruby`, `php`, `kotlin`, `swift` or `lua` projects: `forge add dockerfile` (`go-service`, `go-web`, `node-web`, `nextjs`, `fastapi` and `django` already include one). See [Adding Components](Adding-Components).
+To add a Dockerfile to `go-cli`, `python`, `node`, `typescript`, `deno`, `bun`, `java`, `rust`, `shell`, `csharp`, `cpp`, `ruby`, `php`, `kotlin`, `swift`, `haskell` or `lua` projects: `forge add dockerfile` (`go-service`, `go-web`, `node-web`, `nextjs`, `fastapi` and `django` already include one). See [Adding Components](Adding-Components).
