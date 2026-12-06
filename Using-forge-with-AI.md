@@ -17,7 +17,7 @@ Run `forge add agents` inside any project to write a project-tailored `AGENTS.md
 
 | Tool | What it does |
 |---|---|
-| `list_types` | Lists all 27 project types, descriptions, and supported licenses |
+| `list_types` | Lists all 28 project types, descriptions, and supported licenses |
 | `doctor` | Audits a project directory for missing components and outdated CI/Docker pins |
 | `new_project` | Scaffolds a new project with the same validation and safety checks as `forge new` |
 | `add_components` | Adds components (e.g. `ci`, `dockerfile`, `agents`) to an existing directory |

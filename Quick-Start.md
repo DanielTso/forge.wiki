@@ -33,6 +33,7 @@ nextjs      Next.js app (App Router, React, TypeScript, route handlers, Vitest, 
 fastapi     FastAPI web API (src layout, pydantic models, pytest TestClient, ruff, mypy, Dockerfile)
 django      Django web app (templates, admin, JSON API, pytest-django, ruff, mypy, Dockerfile)
 go-web      Go web app: html/template pages + htmx, embedded assets, Dockerfile
+lua         Lua module and command (LuaRocks rockspec, busted, luacheck, StyLua, CI)
 generic     Language-agnostic project: README, LICENSE, docs/, contributing guides
 
 Licenses: Apache-2.0, BSD-3-Clause, MIT, none
@@ -77,6 +78,10 @@ Next steps:
   cd todo-app
   make test
   make run
+
+Using an AI coding agent (Claude Code, Codex, Gemini CLI, ...)? In the project, run
+  forge add agents -t go-cli --name todo-app -m github.com/you/todo-app
+for an AGENTS.md (and a CLAUDE.md that imports it) describing its commands and layout.
 ```
 
 Prefer one line? This does the same with defaults:

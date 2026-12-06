@@ -1,6 +1,6 @@
 # Project Types
 
-forge v0.15.0 supports 27 project types. Pick the type with `-t` / `--type` (default `go-cli`), choose from the menu in `forge new`, or run `forge new --guide` to pick by goal.
+forge v0.16.0 supports 28 project types. Pick the type with `-t` / `--type` (default `go-cli`), choose from the menu in `forge new`, or run `forge new --guide` to pick by goal.
 
 | Type | Best for |
 |---|---|
@@ -30,6 +30,7 @@ forge v0.15.0 supports 27 project types. Pick the type with `-t` / `--type` (def
 | [`kotlin`](#kotlin) | A Kotlin/JVM app with Gradle Kotlin DSL, JUnit and ktlint. |
 | [`swift`](#swift) | A Swift package with an executable, a library, swift-testing and swift-format. |
 | [`opentofu`](#opentofu) | An OpenTofu/Terraform module with tofu test. |
+| [`lua`](#lua) | A Lua module and command, packaged with LuaRocks. |
 | [`generic`](#generic) | Any language, or docs-only projects. |
 
 ## Files every type gets
@@ -1187,6 +1188,49 @@ my-opentofu
 
 **Common commands:** make init · make fmt · make lint · make test · make check
 
+## lua
+
+A Lua module and command, packaged with LuaRocks. `src/<snake>.lua` is the module, `bin/<name>.lua` the command, and `spec/` holds the busted specs (`.busted` puts `src/` on the module path). `<name>-dev-1.rockspec` (lowercase, as LuaRocks requires) lists the module, the command and the dependencies, so `luarocks make` installs both. luacheck uses the `min` standard, so the code keeps running on Lua 5.1 through 5.5 and LuaJIT; CI tests 5.4, 5.5 and LuaJIT, and lints on 5.4 (luacheck 1.2 does not run on 5.5 yet; on 5.5 `make install` takes luacheck's development version, which does). StyLua formats the code. `forge add dockerfile` builds the rock on Alpine into a ~10 MB image.
+
+```sh
+forge new my-lua -t lua
+```
+
+```text
+my-lua
+├── .github
+│   ├── ISSUE_TEMPLATE
+│   │   └── bug_report.md
+│   ├── workflows
+│   │   └── ci.yml
+│   ├── dependabot.yml
+│   └── pull_request_template.md
+├── bin
+│   └── my-lua.lua
+├── docs
+│   ├── README.md
+│   └── architecture.md
+├── spec
+│   └── my_lua_spec.lua
+├── src
+│   └── my_lua.lua
+├── .busted
+├── .editorconfig
+├── .gitignore
+├── .luacheckrc
+├── .stylua.toml
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── LICENSE
+├── Makefile
+├── README.md
+└── my-lua-dev-1.rockspec
+
+8 directories, 20 files
+```
+
+**Common commands:** `make install`, `make test`, `make run`, `make check`, `make rock`
+
 ## generic
 
 Any language, or docs-only projects. Only the shared, language-neutral files. Use it for documentation repos, or languages forge has no template for yet.
@@ -1217,4 +1261,4 @@ my-generic
 
 **Common commands:** (no Makefile)
 
-To add a Dockerfile to `go-cli`, `python`, `node`, `typescript`, `deno`, `bun`, `java`, `rust`, `shell`, `csharp`, `cpp`, `ruby`, `php`, `kotlin` or `swift` projects: `forge add dockerfile` (`go-service`, `go-web`, `node-web`, `nextjs`, `fastapi` and `django` already include one). See [Adding Components](Adding-Components).
+To add a Dockerfile to `go-cli`, `python`, `node`, `typescript`, `deno`, `bun`, `java`, `rust`, `shell`, `csharp`, `cpp`, `ruby`, `php`, `kotlin`, `swift` or `lua` projects: `forge add dockerfile` (`go-service`, `go-web`, `node-web`, `nextjs`, `fastapi` and `django` already include one). See [Adding Components](Adding-Components).

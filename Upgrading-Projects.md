@@ -48,6 +48,8 @@ Some actions take a tool version in their `with:` block (or a strategy `matrix`)
 | `php-version` | `shivammathur/setup-php` | Reports the newer version as an advisory only |
 | `gradle-version` | `gradle/actions/setup-gradle` | Reports the newer version as an advisory only |
 | `tofu_version` | `opentofu/setup-opentofu` | Reports the newer version as an advisory only (wildcards like `1.13.x` keep their `.x`) |
+| `luaVersion` | `leafo/gh-actions-lua` | Reports the newer version as an advisory only (a matrix expression is left alone) |
+| `version` | `JohnnyMorganz/stylua-action` | Reports the newer version as an advisory only: a new StyLua can reformat code |
 
 ```console
 Newer versions available (not changed):
