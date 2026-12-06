@@ -1,10 +1,11 @@
 # Project Types
 
-forge v0.14.0 supports 26 project types. Pick the type with `-t` / `--type` (default `go-cli`), choose from the menu in `forge new`, or run `forge new --guide` to pick by goal.
+forge v0.15.0 supports 27 project types. Pick the type with `-t` / `--type` (default `go-cli`), choose from the menu in `forge new`, or run `forge new --guide` to pick by goal.
 
 | Type | Best for |
 |---|---|
 | [`go-cli`](#go-cli) | A command-line program in Go. |
+| [`go-web`](#go-web) | A web app in Go: pages rendered on the server, made interactive with htmx. |
 | [`go-service`](#go-service) | An HTTP API / web service in Go. |
 | [`go-lib`](#go-lib) | A reusable Go package for other programs to import. |
 | [`python`](#python) | A Python package with a command-line entry point. |
@@ -87,6 +88,60 @@ my-go-cli
 ```
 
 **Common commands:** make test · make run · make build · make lint · make check
+
+## go-web
+
+A web app in Go: pages rendered on the server, made interactive with htmx. `internal/web/web.go` registers the routes: `/` renders the whole page from `internal/web/templates/index.html` (`html/template` escapes what it inserts), `/greeting` renders just an HTML fragment, and htmx (bundled in `internal/web/static/`, no JavaScript build step) fetches that fragment when the form is sent and swaps it into the page. Without JavaScript the same form loads the whole page, so it still works. Templates, CSS and htmx are embedded in the binary; a strict Content-Security-Policy allows scripts and styles only from the app. Logic without HTTP lives in `internal/greeting/`. Tests use `httptest`. The distroless Dockerfile serves on port 8080 as a non-root user. `make run`, then open http://localhost:8080.
+
+```sh
+forge new my-go-web -t go-web
+```
+
+```text
+my-go-web
+├── .github
+│   ├── ISSUE_TEMPLATE
+│   │   └── bug_report.md
+│   ├── workflows
+│   │   └── ci.yml
+│   ├── dependabot.yml
+│   └── pull_request_template.md
+├── cmd
+│   └── my-go-web
+│       └── main.go
+├── docs
+│   ├── README.md
+│   └── architecture.md
+├── internal
+│   ├── greeting
+│   │   ├── greeting.go
+│   │   └── greeting_test.go
+│   └── web
+│       ├── static
+│       │   ├── favicon.svg
+│       │   ├── htmx-2.0.11.min.js
+│       │   └── style.css
+│       ├── templates
+│       │   ├── greeting.html
+│       │   └── index.html
+│       ├── web.go
+│       └── web_test.go
+├── .dockerignore
+├── .editorconfig
+├── .gitignore
+├── .golangci.yml
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── Dockerfile
+├── LICENSE
+├── Makefile
+├── README.md
+└── go.mod
+
+12 directories, 27 files
+```
+
+**Common commands:** make test · make run · make lint · make check · make docker
 
 ## go-service
 
@@ -1162,4 +1217,4 @@ my-generic
 
 **Common commands:** (no Makefile)
 
-To add a Dockerfile to `go-cli`, `python`, `node`, `typescript`, `deno`, `bun`, `java`, `rust`, `shell`, `csharp`, `cpp`, `ruby`, `php`, `kotlin` or `swift` projects: `forge add dockerfile` (`go-service`, `node-web`, `nextjs`, `fastapi` and `django` already include one). See [Adding Components](Adding-Components).
+To add a Dockerfile to `go-cli`, `python`, `node`, `typescript`, `deno`, `bun`, `java`, `rust`, `shell`, `csharp`, `cpp`, `ruby`, `php`, `kotlin` or `swift` projects: `forge add dockerfile` (`go-service`, `go-web`, `node-web`, `nextjs`, `fastapi` and `django` already include one). See [Adding Components](Adding-Components).

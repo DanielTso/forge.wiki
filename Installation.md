@@ -137,7 +137,7 @@ forge itself needs nothing else. To *run* the projects it creates you need that 
 
 | Project type | Needs |
 |---|---|
-| `go-cli`, `go-service`, `go-lib` | Go; optionally [golangci-lint](https://golangci-lint.run) for `make lint` |
+| `go-cli`, `go-service`, `go-web`, `go-lib` | Go; optionally [golangci-lint](https://golangci-lint.run) for `make lint` |
 | `python` | Python 3.10+ (the Makefile creates a private `.venv`) |
 | `fastapi` | Python 3.11+ (the Makefile creates a private `.venv`) |
 | `django` | Python 3.12+ (the Makefile creates a private `.venv`) |
