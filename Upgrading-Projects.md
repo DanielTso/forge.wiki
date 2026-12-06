@@ -53,6 +53,7 @@ Some actions take a tool version in their `with:` block (or a strategy `matrix`)
 | `version` | `haskell-actions/hlint-setup` | Reports the newer version as an advisory only: a new HLint can add hints |
 | `version` | `haskell-actions/run-ormolu` | Reports the newer version as an advisory only: a new Ormolu can format differently |
 | `ocaml-compiler` | `ocaml/setup-ocaml` | Reports the newer version as an advisory only: a new OCaml can need code changes |
+| `nim-version` | `jiro4989/setup-nim-action` | Reports the newer version as an advisory only: a new Nim can change or deprecate APIs |
 
 ```console
 Newer versions available (not changed):
@@ -68,7 +69,7 @@ Newer versions available (not changed):
 | `golang`, `denoland/deno`, `oven/bun` | Updated within the same major version |
 | `python`, `node`, `eclipse-temurin`, `maven` | Reported as advisories only (major/minor bumps can need code or dependency changes) |
 | `alpine`, `debian` (`-slim`; codenames such as `bookworm` and `trixie` are understood), `mcr.microsoft.com/dotnet/sdk`, `mcr.microsoft.com/dotnet/runtime` | Reported as advisories only |
-| `ruby` (`-slim`), `php` (`-cli`), `swift` (with or without `-slim`), `haskell` (`-slim-bookworm`), `ocaml/opam` (the distro part, as in `debian-13-ocaml-`, is kept) | Reported as advisories only |
+| `ruby` (`-slim`), `php` (`-cli`), `swift` (with or without `-slim`), `haskell` (`-slim-bookworm`), `nimlang/nim`, `ocaml/opam` (the distro part, as in `debian-13-ocaml-`, is kept) | Reported as advisories only |
 | `gradle` (tags like `9.9.3-jdk25`: the Gradle version is tracked and the `-jdkNN` part is kept) | Reported as advisories only |
 
 `composer:2`, `rust:1` and `gcr.io/distroless/*` are not tracked (floating major tag, or the Debian version is in the image name).

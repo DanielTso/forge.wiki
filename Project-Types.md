@@ -1,6 +1,6 @@
 # Project Types
 
-forge v0.18.0 supports 30 project types. Pick the type with `-t` / `--type` (default `go-cli`), choose from the menu in `forge new`, or run `forge new --guide` to pick by goal.
+forge v0.19.0 supports 31 project types. Pick the type with `-t` / `--type` (default `go-cli`), choose from the menu in `forge new`, or run `forge new --guide` to pick by goal.
 
 | Type | Best for |
 |---|---|
@@ -33,6 +33,7 @@ forge v0.18.0 supports 30 project types. Pick the type with `-t` / `--type` (def
 | [`lua`](#lua) | A Lua module and command, packaged with LuaRocks. |
 | [`haskell`](#haskell) | A Haskell library and command in one Cabal package. |
 | [`ocaml`](#ocaml) | An OCaml library and command built with dune. |
+| [`nim`](#nim) | A Nim library and command in one module, packaged with nimble. |
 | [`generic`](#generic) | Any language, or docs-only projects. |
 
 ## Files every type gets
@@ -1321,6 +1322,46 @@ my-ocaml
 
 **Common commands:** `make install`, `make test`, `make run`, `make check`
 
+## nim
+
+A Nim library and command in one module, packaged with nimble. `src/<snake>.nim` holds the library (exported procs end in `*`) and, under `when isMainModule`, the command; `tests/test_<snake>.nim` has the `std/unittest` tests (`tests/config.nims` puts `src/` on the path) and `<snake>.nimble` describes the package (Nim modules are identifiers, so the package, module and command use the snake_case name). `nim check --styleCheck:error` checks every module and refuses an identifier spelled two ways; nimpretty checks the formatting. CI builds and tests on Nim 2.2 and 2.4. `forge add dockerfile` builds with `nimlang/nim` and runs the binary on `debian:13-slim`.
+
+```sh
+forge new my-nim -t nim
+```
+
+```text
+my-nim
+├── .github
+│   ├── ISSUE_TEMPLATE
+│   │   └── bug_report.md
+│   ├── workflows
+│   │   └── ci.yml
+│   ├── dependabot.yml
+│   └── pull_request_template.md
+├── docs
+│   ├── README.md
+│   └── architecture.md
+├── src
+│   └── my_nim.nim
+├── tests
+│   ├── config.nims
+│   └── test_my_nim.nim
+├── .editorconfig
+├── .gitignore
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── LICENSE
+├── Makefile
+├── README.md
+├── config.nims
+└── my_nim.nimble
+
+7 directories, 18 files
+```
+
+**Common commands:** `make test`, `make run`, `make check`
+
 ## generic
 
 Any language, or docs-only projects. Only the shared, language-neutral files. Use it for documentation repos, or languages forge has no template for yet.
@@ -1351,4 +1392,4 @@ my-generic
 
 **Common commands:** (no Makefile)
 
-To add a Dockerfile to `go-cli`, `python`, `node`, `typescript`, `deno`, `bun`, `java`, `rust`, `shell`, `csharp`, `cpp`, `ruby`, `php`, `kotlin`, `swift`, `haskell`, `ocaml` or `lua` projects: `forge add dockerfile` (`go-service`, `go-web`, `node-web`, `nextjs`, `fastapi` and `django` already include one). See [Adding Components](Adding-Components).
+To add a Dockerfile to `go-cli`, `python`, `node`, `typescript`, `deno`, `bun`, `java`, `rust`, `shell`, `csharp`, `cpp`, `ruby`, `php`, `kotlin`, `swift`, `haskell`, `ocaml`, `nim` or `lua` projects: `forge add dockerfile` (`go-service`, `go-web`, `node-web`, `nextjs`, `fastapi` and `django` already include one). See [Adding Components](Adding-Components).
