@@ -1,6 +1,6 @@
 # Command Reference
 
-Output of each command's `--help`, from forge v0.20.0 (32 project types, 13 components).
+Output of each command's `--help`, from forge v0.20.1 (32 project types, 13 components).
 
 ## `forge `
 

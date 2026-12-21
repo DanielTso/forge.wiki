@@ -6,6 +6,9 @@ Go installs programs into `~/go/bin`. Add it to your PATH (`export PATH="$PATH:$
 ### `Error: N file(s) already exist: … (use --force to overwrite)`
 forge refused to overwrite your files, and nothing was written. Either pick a new project name or folder, remove or rename those files, or re-run with `--force` if you really want forge's versions.
 
+### `Error: docs exists and is not a directory`
+forge needs a folder there (here `docs/`, for `docs/README.md`), but your project has a file with that name, so forge stopped before writing anything. Rename or move that file, or pick another folder. `--force` doesn't help: forge never replaces a file with a folder. On Windows the same message appears when that name is a junction (`mklink /J`), which forge won't write through.
+
 ### `invalid project name "…"`
 Names must start with a letter and use only letters, digits, `.`, `_`, `-`. Rust projects can't use `.`. With `forge init` or `forge add`, the folder name is used by default; pass `--name` if the folder name isn't valid (e.g. `001`).
 
