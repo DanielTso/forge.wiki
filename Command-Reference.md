@@ -1,6 +1,6 @@
 # Command Reference
 
-Output of each command's `--help`, from forge v0.20.2 (32 project types, 13 components).
+Output of each command's `--help`, from forge v0.21.0 (32 project types, 15 components).
 
 ## `forge `
 
@@ -117,8 +117,13 @@ component is tailored to it.
 
 Existing files are never overwritten unless --force is passed; if any would be,
 nothing is written. "agents" writes AGENTS.md and a CLAUDE.md that imports it; an
-existing CLAUDE.md is always kept. Run "forge add" with no arguments to list the
-components.
+existing CLAUDE.md is always kept. "release" writes a tag-triggered release workflow
+(GoReleaser for go-cli, go-service and go-web; a build matrix for rust) and is refused
+for other types, and also with --force where a GoReleaser config already exists under
+another name (.goreleaser.yml or .config/goreleaser.y[a]ml). "demo" writes per-OS VHS reels
+(docs/demo/) and a hand-started workflow that records and checks them, for go-cli and rust. forge
+add never edits an existing file, so it prints what you still do by hand (a README line, .gitignore).
+Run "forge add" with no arguments to list the components.
 
 Usage:
   forge add [component...] [flags]
@@ -127,6 +132,8 @@ Examples:
   forge add ci
   forge add -i
   forge add dockerfile docs --dry-run
+  forge add release
+  forge add demo
   forge add license --license Apache-2.0 --author "Jane Doe"
 
 Flags:

@@ -1,6 +1,6 @@
 # Adding Components
 
-`forge add` drops any of 13 individual pieces into a project that **already exists**, whether forge made it or not. Run it from the project folder.
+`forge add` drops any of 15 individual pieces into a project that **already exists**, whether forge made it or not. Run it from the project folder.
 
 ```console
 $ forge add
@@ -18,6 +18,8 @@ docs          docs/ index and architecture page
 makefile      Makefile with standard developer tasks
 lint          Linter / formatter configuration
 agents        AGENTS.md guide for AI coding agents (+ CLAUDE.md importing it)
+release       Tag-triggered release workflow (GoReleaser for Go, cross-built archives for Rust)
+demo          Per-OS VHS demo reels recorded and checked by a hand-started workflow
 
 Usage: forge add <component>...
 ```
@@ -98,4 +100,4 @@ $ forge add dependabot github                # keep deps current + issue/PR temp
 
 - **Nothing is overwritten** unless you pass `--force`. If even one file already exists, forge writes nothing and lists the conflicts.
 - **All-or-nothing:** a typo in any component name (`forge add docs nope`) aborts before anything is written.
-- **Some pieces don't fit some types:** `dockerfile` is refused for `go-lib`, `gleam`, `zig`, `elixir`, `opentofu` and `generic` projects; `ci` and `makefile` need a language (not `generic`); `lint` applies to languages with a separate linter config (`go-*`, `rust`, `node`, `typescript`, `shell`, `cpp`, `ruby`, `php`, `swift`; `kotlin` runs ktlint from Gradle and has no separate file).
+- **Some pieces don't fit some types:** `release` works only for `go-cli`, `go-service`, `go-web` and `rust` (GoReleaser for Go, a build matrix for Rust); `demo` works only for `go-cli` and `rust`; `dockerfile` is refused for `go-lib`, `gleam`, `zig`, `elixir`, `opentofu` and `generic` projects; `ci` and `makefile` need a language (not `generic`); `lint` applies to languages with a separate linter config (`go-*`, `rust`, `node`, `typescript`, `shell`, `cpp`, `ruby`, `php`, `swift`; `kotlin` runs ktlint from Gradle and has no separate file).
