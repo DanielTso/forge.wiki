@@ -1,6 +1,6 @@
 # Adding Components
 
-`forge add` drops any of 15 individual pieces into a project that **already exists**, whether forge made it or not. Run it from the project folder.
+`forge add` drops any of 16 individual pieces into a project that **already exists**, whether forge made it or not. Run it from the project folder.
 
 ```console
 $ forge add
@@ -20,6 +20,7 @@ lint          Linter / formatter configuration
 agents        AGENTS.md guide for AI coding agents (+ CLAUDE.md importing it)
 release       Tag-triggered release workflow (GoReleaser for Go, cross-built archives for Rust)
 demo          Per-OS VHS demo reels recorded and checked by a hand-started workflow
+check         Structure inspector: .forge/check.json rules and a CI workflow (forge check)
 
 Usage: forge add <component>...
 ```

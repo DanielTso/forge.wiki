@@ -100,11 +100,14 @@ Not sure which language or stack to pick? Run `forge new --guide` for a goal-bas
 
 ```text
 todo-app
+├── .forge
+│   └── check.json
 ├── .github
 │   ├── ISSUE_TEMPLATE
 │   │   └── bug_report.md
 │   ├── workflows
-│   │   └── ci.yml
+│   │   ├── ci.yml
+│   │   └── forge-check.yml
 │   ├── dependabot.yml
 │   └── pull_request_template.md
 ├── cmd
@@ -127,7 +130,7 @@ todo-app
 ├── README.md
 └── go.mod
 
-9 directories, 18 files
+10 directories, 20 files
 ```
 
 The file you'll edit first is `internal/app/app.go`. The rest is scaffolding that keeps the project healthy; see [Project Types](Project-Types) for what each file does.

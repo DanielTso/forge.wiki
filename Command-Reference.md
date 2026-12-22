@@ -1,6 +1,6 @@
 # Command Reference
 
-Output of each command's `--help`, from forge v0.21.0 (32 project types, 15 components).
+Output of each command's `--help`, from forge v0.22.0 (32 project types, 16 components).
 
 ## `forge `
 
@@ -16,6 +16,7 @@ Usage:
 
 Available Commands:
   add         Add standard pieces (CI, Dockerfile, ...) to an existing project
+  check       Report new file-size and import-rule violations
   completion  Generate the autocompletion script for the specified shell
   doctor      Audit the current project for missing components and outdated versions
   help        Help about any command
@@ -196,6 +197,35 @@ Flags:
   -h, --help          help for doctor
       --json          output the audit report as JSON
   -t, --type string   override the detected project type
+```
+
+## `forge check`
+
+```text
+Inspect a project's structure against its .forge/check.json rules and report
+violations that are new since a git ref. Existing debt is listed but never blocks.
+
+By default only files changed since HEAD are checked; --all checks every file.
+Exit status is 1 when there is at least one new violation.
+
+With --hook, forge check reads a Claude Code PostToolUse event from stdin and
+exits 2 with the message on stderr when the edit introduced a violation.
+
+Usage:
+  forge check [dir] [flags]
+
+Examples:
+  forge check
+  forge check ./my-project --all
+  forge check --base origin/main
+  forge check --json
+
+Flags:
+      --all           check every file, not only the changed ones
+      --base string   git ref to compare against (default HEAD)
+  -h, --help          help for check
+      --hook          run as a Claude Code PostToolUse hook (reads the event from stdin)
+      --json          output the report as JSON
 ```
 
 ## `forge mcp`

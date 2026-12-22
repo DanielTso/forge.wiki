@@ -1,6 +1,6 @@
 # Project Types
 
-forge v0.21.0 supports 32 project types. Pick the type with `-t` / `--type` (default `go-cli`), choose from the menu in `forge new`, or run `forge new --guide` to pick by goal.
+forge v0.22.0 supports 32 project types. Pick the type with `-t` / `--type` (default `go-cli`), choose from the menu in `forge new`, or run `forge new --guide` to pick by goal.
 
 | Type | Best for |
 |---|---|
@@ -62,11 +62,14 @@ forge new my-go-cli -t go-cli
 
 ```text
 my-go-cli
+├── .forge
+│   └── check.json
 ├── .github
 │   ├── ISSUE_TEMPLATE
 │   │   └── bug_report.md
 │   ├── workflows
-│   │   └── ci.yml
+│   │   ├── ci.yml
+│   │   └── forge-check.yml
 │   ├── dependabot.yml
 │   └── pull_request_template.md
 ├── cmd
@@ -89,7 +92,7 @@ my-go-cli
 ├── README.md
 └── go.mod
 
-9 directories, 18 files
+10 directories, 20 files
 ```
 
 **Common commands:** make test · make run · make build · make lint · make check
@@ -104,11 +107,14 @@ forge new my-go-web -t go-web
 
 ```text
 my-go-web
+├── .forge
+│   └── check.json
 ├── .github
 │   ├── ISSUE_TEMPLATE
 │   │   └── bug_report.md
 │   ├── workflows
-│   │   └── ci.yml
+│   │   ├── ci.yml
+│   │   └── forge-check.yml
 │   ├── dependabot.yml
 │   └── pull_request_template.md
 ├── cmd
@@ -143,7 +149,7 @@ my-go-web
 ├── README.md
 └── go.mod
 
-12 directories, 27 files
+13 directories, 29 files
 ```
 
 **Common commands:** make test · make run · make lint · make check · make docker
@@ -158,11 +164,14 @@ forge new my-go-service -t go-service
 
 ```text
 my-go-service
+├── .forge
+│   └── check.json
 ├── .github
 │   ├── ISSUE_TEMPLATE
 │   │   └── bug_report.md
 │   ├── workflows
-│   │   └── ci.yml
+│   │   ├── ci.yml
+│   │   └── forge-check.yml
 │   ├── dependabot.yml
 │   └── pull_request_template.md
 ├── cmd
@@ -187,7 +196,7 @@ my-go-service
 ├── README.md
 └── go.mod
 
-9 directories, 20 files
+10 directories, 22 files
 ```
 
 **Common commands:** make test · make run · make docker · make check
@@ -202,11 +211,14 @@ forge new my-go-lib -t go-lib
 
 ```text
 my-go-lib
+├── .forge
+│   └── check.json
 ├── .github
 │   ├── ISSUE_TEMPLATE
 │   │   └── bug_report.md
 │   ├── workflows
-│   │   └── ci.yml
+│   │   ├── ci.yml
+│   │   └── forge-check.yml
 │   ├── dependabot.yml
 │   └── pull_request_template.md
 ├── docs
@@ -228,7 +240,7 @@ my-go-lib
 ├── mygolib.go
 └── mygolib_test.go
 
-7 directories, 19 files
+8 directories, 21 files
 ```
 
 **Common commands:** make test · make lint · make check
@@ -243,11 +255,14 @@ forge new my-python -t python
 
 ```text
 my-python
+├── .forge
+│   └── check.json
 ├── .github
 │   ├── ISSUE_TEMPLATE
 │   │   └── bug_report.md
 │   ├── workflows
-│   │   └── ci.yml
+│   │   ├── ci.yml
+│   │   └── forge-check.yml
 │   ├── dependabot.yml
 │   └── pull_request_template.md
 ├── docs
@@ -269,7 +284,7 @@ my-python
 ├── README.md
 └── pyproject.toml
 
-8 directories, 18 files
+9 directories, 20 files
 ```
 
 **Common commands:** make install · make test · make run · make check
@@ -284,11 +299,14 @@ forge new my-fastapi -t fastapi
 
 ```text
 my-fastapi
+├── .forge
+│   └── check.json
 ├── .github
 │   ├── ISSUE_TEMPLATE
 │   │   └── bug_report.md
 │   ├── workflows
-│   │   └── ci.yml
+│   │   ├── ci.yml
+│   │   └── forge-check.yml
 │   ├── dependabot.yml
 │   └── pull_request_template.md
 ├── docs
@@ -312,7 +330,7 @@ my-fastapi
 ├── README.md
 └── pyproject.toml
 
-8 directories, 20 files
+9 directories, 22 files
 ```
 
 **Common commands:** make install · make dev · make test · make check · make run · make docker
@@ -327,11 +345,14 @@ forge new my-django -t django
 
 ```text
 my-django
+├── .forge
+│   └── check.json
 ├── .github
 │   ├── ISSUE_TEMPLATE
 │   │   └── bug_report.md
 │   ├── workflows
-│   │   └── ci.yml
+│   │   ├── ci.yml
+│   │   └── forge-check.yml
 │   ├── dependabot.yml
 │   └── pull_request_template.md
 ├── docs
@@ -367,7 +388,7 @@ my-django
 ├── manage.py
 └── pyproject.toml
 
-11 directories, 29 files
+12 directories, 31 files
 ```
 
 **Common commands:** make install · make dev · make test · make check · make migrations · make migrate · make superuser · make docker
@@ -382,11 +403,14 @@ forge new my-node-web -t node-web
 
 ```text
 my-node-web
+├── .forge
+│   └── check.json
 ├── .github
 │   ├── ISSUE_TEMPLATE
 │   │   └── bug_report.md
 │   ├── workflows
-│   │   └── ci.yml
+│   │   ├── ci.yml
+│   │   └── forge-check.yml
 │   ├── dependabot.yml
 │   └── pull_request_template.md
 ├── docs
@@ -417,7 +441,7 @@ my-node-web
 ├── eslint.config.js
 └── package.json
 
-11 directories, 24 files
+12 directories, 26 files
 ```
 
 **Common commands:** make install · make run · make dev · make test · make check · make docker
@@ -432,11 +456,14 @@ forge new my-nextjs -t nextjs
 
 ```text
 my-nextjs
+├── .forge
+│   └── check.json
 ├── .github
 │   ├── ISSUE_TEMPLATE
 │   │   └── bug_report.md
 │   ├── workflows
-│   │   └── ci.yml
+│   │   ├── ci.yml
+│   │   └── forge-check.yml
 │   ├── dependabot.yml
 │   └── pull_request_template.md
 ├── app
@@ -476,7 +503,7 @@ my-nextjs
 ├── tsconfig.json
 └── vitest.config.mts
 
-12 directories, 32 files
+13 directories, 34 files
 ```
 
 **Common commands:** make install · make dev · make check · make build · make run · make docker
@@ -491,11 +518,14 @@ forge new my-node -t node
 
 ```text
 my-node
+├── .forge
+│   └── check.json
 ├── .github
 │   ├── ISSUE_TEMPLATE
 │   │   └── bug_report.md
 │   ├── workflows
-│   │   └── ci.yml
+│   │   ├── ci.yml
+│   │   └── forge-check.yml
 │   ├── dependabot.yml
 │   └── pull_request_template.md
 ├── bin
@@ -517,7 +547,7 @@ my-node
 ├── eslint.config.js
 └── package.json
 
-8 directories, 18 files
+9 directories, 20 files
 ```
 
 **Common commands:** make install · make test · make lint · make run
@@ -532,11 +562,14 @@ forge new my-rust -t rust
 
 ```text
 my-rust
+├── .forge
+│   └── check.json
 ├── .github
 │   ├── ISSUE_TEMPLATE
 │   │   └── bug_report.md
 │   ├── workflows
-│   │   └── ci.yml
+│   │   ├── ci.yml
+│   │   └── forge-check.yml
 │   ├── dependabot.yml
 │   └── pull_request_template.md
 ├── docs
@@ -557,7 +590,7 @@ my-rust
 ├── README.md
 └── rustfmt.toml
 
-7 directories, 18 files
+8 directories, 20 files
 ```
 
 **Common commands:** make test · make run · make check
@@ -572,11 +605,14 @@ forge new my-typescript -t typescript
 
 ```text
 my-typescript
+├── .forge
+│   └── check.json
 ├── .github
 │   ├── ISSUE_TEMPLATE
 │   │   └── bug_report.md
 │   ├── workflows
-│   │   └── ci.yml
+│   │   ├── ci.yml
+│   │   └── forge-check.yml
 │   ├── dependabot.yml
 │   └── pull_request_template.md
 ├── docs
@@ -598,7 +634,7 @@ my-typescript
 ├── package.json
 └── tsconfig.json
 
-7 directories, 19 files
+8 directories, 21 files
 ```
 
 **Common commands:** make install · make test · make check · make run
@@ -613,11 +649,14 @@ forge new my-deno -t deno
 
 ```text
 my-deno
+├── .forge
+│   └── check.json
 ├── .github
 │   ├── ISSUE_TEMPLATE
 │   │   └── bug_report.md
 │   ├── workflows
-│   │   └── ci.yml
+│   │   ├── ci.yml
+│   │   └── forge-check.yml
 │   ├── dependabot.yml
 │   └── pull_request_template.md
 ├── docs
@@ -637,7 +676,7 @@ my-deno
 ├── main.ts
 └── main_test.ts
 
-6 directories, 18 files
+7 directories, 20 files
 ```
 
 **Common commands:** make run · make test · make check · make build
@@ -652,11 +691,14 @@ forge new my-bun -t bun
 
 ```text
 my-bun
+├── .forge
+│   └── check.json
 ├── .github
 │   ├── ISSUE_TEMPLATE
 │   │   └── bug_report.md
 │   ├── workflows
-│   │   └── ci.yml
+│   │   ├── ci.yml
+│   │   └── forge-check.yml
 │   ├── dependabot.yml
 │   └── pull_request_template.md
 ├── docs
@@ -676,7 +718,7 @@ my-bun
 ├── package.json
 └── tsconfig.json
 
-6 directories, 18 files
+7 directories, 20 files
 ```
 
 **Common commands:** make install · make test · make check · make run · make build
@@ -691,11 +733,14 @@ forge new my-java -t java
 
 ```text
 my-java
+├── .forge
+│   └── check.json
 ├── .github
 │   ├── ISSUE_TEMPLATE
 │   │   └── bug_report.md
 │   ├── workflows
-│   │   └── ci.yml
+│   │   ├── ci.yml
+│   │   └── forge-check.yml
 │   ├── dependabot.yml
 │   └── pull_request_template.md
 ├── docs
@@ -725,7 +770,7 @@ my-java
 ├── README.md
 └── pom.xml
 
-18 directories, 16 files
+19 directories, 18 files
 ```
 
 **Common commands:** make test · make check · make run
@@ -740,11 +785,14 @@ forge new my-gleam -t gleam
 
 ```text
 my-gleam
+├── .forge
+│   └── check.json
 ├── .github
 │   ├── ISSUE_TEMPLATE
 │   │   └── bug_report.md
 │   ├── workflows
-│   │   └── ci.yml
+│   │   ├── ci.yml
+│   │   └── forge-check.yml
 │   ├── dependabot.yml
 │   └── pull_request_template.md
 ├── docs
@@ -763,7 +811,7 @@ my-gleam
 ├── README.md
 └── gleam.toml
 
-7 directories, 16 files
+8 directories, 18 files
 ```
 
 **Common commands:** make run · make test · make check
@@ -778,11 +826,14 @@ forge new my-zig -t zig
 
 ```text
 my-zig
+├── .forge
+│   └── check.json
 ├── .github
 │   ├── ISSUE_TEMPLATE
 │   │   └── bug_report.md
 │   ├── workflows
-│   │   └── ci.yml
+│   │   ├── ci.yml
+│   │   └── forge-check.yml
 │   ├── dependabot.yml
 │   └── pull_request_template.md
 ├── docs
@@ -801,7 +852,7 @@ my-zig
 ├── build.zig
 └── build.zig.zon
 
-6 directories, 17 files
+7 directories, 19 files
 ```
 
 **Common commands:** make run · make test · make check · make build
@@ -816,11 +867,14 @@ forge new my-shell -t shell
 
 ```text
 my-shell
+├── .forge
+│   └── check.json
 ├── .github
 │   ├── ISSUE_TEMPLATE
 │   │   └── bug_report.md
 │   ├── workflows
-│   │   └── ci.yml
+│   │   ├── ci.yml
+│   │   └── forge-check.yml
 │   ├── dependabot.yml
 │   └── pull_request_template.md
 ├── bin
@@ -839,7 +893,7 @@ my-shell
 ├── Makefile
 └── README.md
 
-7 directories, 16 files
+8 directories, 18 files
 ```
 
 **Common commands:** make run · make test · make lint · make fmt · make check
@@ -854,11 +908,14 @@ forge new my-elixir -t elixir
 
 ```text
 my-elixir
+├── .forge
+│   └── check.json
 ├── .github
 │   ├── ISSUE_TEMPLATE
 │   │   └── bug_report.md
 │   ├── workflows
-│   │   └── ci.yml
+│   │   ├── ci.yml
+│   │   └── forge-check.yml
 │   ├── dependabot.yml
 │   └── pull_request_template.md
 ├── docs
@@ -879,7 +936,7 @@ my-elixir
 ├── README.md
 └── mix.exs
 
-7 directories, 18 files
+8 directories, 20 files
 ```
 
 **Common commands:** make run · make test · make fmt · make check
@@ -894,11 +951,14 @@ forge new my-csharp -t csharp
 
 ```text
 my-csharp
+├── .forge
+│   └── check.json
 ├── .github
 │   ├── ISSUE_TEMPLATE
 │   │   └── bug_report.md
 │   ├── workflows
-│   │   └── ci.yml
+│   │   ├── ci.yml
+│   │   └── forge-check.yml
 │   ├── dependabot.yml
 │   └── pull_request_template.md
 ├── docs
@@ -922,7 +982,7 @@ my-csharp
 ├── MyCsharp.slnx
 └── README.md
 
-9 directories, 19 files
+10 directories, 21 files
 ```
 
 **Common commands:** make build · make run · make test · make fmt · make check
@@ -937,11 +997,14 @@ forge new my-cpp -t cpp
 
 ```text
 my-cpp
+├── .forge
+│   └── check.json
 ├── .github
 │   ├── ISSUE_TEMPLATE
 │   │   └── bug_report.md
 │   ├── workflows
-│   │   └── ci.yml
+│   │   ├── ci.yml
+│   │   └── forge-check.yml
 │   ├── dependabot.yml
 │   └── pull_request_template.md
 ├── docs
@@ -966,7 +1029,7 @@ my-cpp
 ├── Makefile
 └── README.md
 
-9 directories, 20 files
+10 directories, 22 files
 ```
 
 **Common commands:** make build · make run · make test · make fmt · make check
@@ -981,11 +1044,14 @@ forge new my-ruby -t ruby
 
 ```text
 my-ruby
+├── .forge
+│   └── check.json
 ├── .github
 │   ├── ISSUE_TEMPLATE
 │   │   └── bug_report.md
 │   ├── workflows
-│   │   └── ci.yml
+│   │   ├── ci.yml
+│   │   └── forge-check.yml
 │   ├── dependabot.yml
 │   └── pull_request_template.md
 ├── docs
@@ -1012,7 +1078,7 @@ my-ruby
 ├── Rakefile
 └── my_ruby.gemspec
 
-9 directories, 22 files
+10 directories, 24 files
 ```
 
 **Common commands:** make install · make run · make test · make lint · make fmt · make check
@@ -1027,11 +1093,14 @@ forge new my-php -t php
 
 ```text
 my-php
+├── .forge
+│   └── check.json
 ├── .github
 │   ├── ISSUE_TEMPLATE
 │   │   └── bug_report.md
 │   ├── workflows
-│   │   └── ci.yml
+│   │   ├── ci.yml
+│   │   └── forge-check.yml
 │   ├── dependabot.yml
 │   └── pull_request_template.md
 ├── bin
@@ -1054,7 +1123,7 @@ my-php
 ├── phpstan.dist.neon
 └── phpunit.xml.dist
 
-8 directories, 19 files
+9 directories, 21 files
 ```
 
 **Common commands:** make install · make run · make test · make lint · make check
@@ -1069,11 +1138,14 @@ forge new my-kotlin -t kotlin
 
 ```text
 my-kotlin
+├── .forge
+│   └── check.json
 ├── .github
 │   ├── ISSUE_TEMPLATE
 │   │   └── bug_report.md
 │   ├── workflows
-│   │   └── ci.yml
+│   │   ├── ci.yml
+│   │   └── forge-check.yml
 │   ├── dependabot.yml
 │   └── pull_request_template.md
 ├── docs
@@ -1105,7 +1177,7 @@ my-kotlin
 ├── gradle.properties
 └── settings.gradle.kts
 
-18 directories, 18 files
+19 directories, 20 files
 ```
 
 **Common commands:** make build · make run · make test · make fmt · make lint · make check
@@ -1120,11 +1192,14 @@ forge new my-swift -t swift
 
 ```text
 my-swift
+├── .forge
+│   └── check.json
 ├── .github
 │   ├── ISSUE_TEMPLATE
 │   │   └── bug_report.md
 │   ├── workflows
-│   │   └── ci.yml
+│   │   ├── ci.yml
+│   │   └── forge-check.yml
 │   ├── dependabot.yml
 │   └── pull_request_template.md
 ├── Sources
@@ -1148,7 +1223,7 @@ my-swift
 ├── Package.swift
 └── README.md
 
-10 directories, 18 files
+11 directories, 20 files
 ```
 
 **Common commands:** make build · make run · make test · make fmt · make lint · make check
@@ -1163,11 +1238,14 @@ forge new my-opentofu -t opentofu
 
 ```text
 my-opentofu
+├── .forge
+│   └── check.json
 ├── .github
 │   ├── ISSUE_TEMPLATE
 │   │   └── bug_report.md
 │   ├── workflows
-│   │   └── ci.yml
+│   │   ├── ci.yml
+│   │   └── forge-check.yml
 │   ├── dependabot.yml
 │   └── pull_request_template.md
 ├── docs
@@ -1187,7 +1265,7 @@ my-opentofu
 ├── variables.tf
 └── versions.tf
 
-6 directories, 18 files
+7 directories, 20 files
 ```
 
 **Common commands:** make init · make fmt · make lint · make test · make check
@@ -1202,11 +1280,14 @@ forge new my-lua -t lua
 
 ```text
 my-lua
+├── .forge
+│   └── check.json
 ├── .github
 │   ├── ISSUE_TEMPLATE
 │   │   └── bug_report.md
 │   ├── workflows
-│   │   └── ci.yml
+│   │   ├── ci.yml
+│   │   └── forge-check.yml
 │   ├── dependabot.yml
 │   └── pull_request_template.md
 ├── bin
@@ -1230,7 +1311,7 @@ my-lua
 ├── README.md
 └── my-lua-dev-1.rockspec
 
-8 directories, 20 files
+9 directories, 22 files
 ```
 
 **Common commands:** `make install`, `make test`, `make run`, `make check`, `make rock`
@@ -1245,11 +1326,14 @@ forge new my-haskell -t haskell
 
 ```text
 my-haskell
+├── .forge
+│   └── check.json
 ├── .github
 │   ├── ISSUE_TEMPLATE
 │   │   └── bug_report.md
 │   ├── workflows
-│   │   └── ci.yml
+│   │   ├── ci.yml
+│   │   └── forge-check.yml
 │   ├── dependabot.yml
 │   └── pull_request_template.md
 ├── app
@@ -1272,7 +1356,7 @@ my-haskell
 ├── cabal.project
 └── my-haskell.cabal
 
-8 directories, 19 files
+9 directories, 21 files
 ```
 
 **Common commands:** `make install`, `make test`, `make run`, `make check`
@@ -1287,11 +1371,14 @@ forge new my-ocaml -t ocaml
 
 ```text
 my-ocaml
+├── .forge
+│   └── check.json
 ├── .github
 │   ├── ISSUE_TEMPLATE
 │   │   └── bug_report.md
 │   ├── workflows
-│   │   └── ci.yml
+│   │   ├── ci.yml
+│   │   └── forge-check.yml
 │   ├── dependabot.yml
 │   └── pull_request_template.md
 ├── bin
@@ -1318,7 +1405,7 @@ my-ocaml
 ├── dune-project
 └── my-ocaml.opam
 
-8 directories, 23 files
+9 directories, 25 files
 ```
 
 **Common commands:** `make install`, `make test`, `make run`, `make check`
@@ -1333,11 +1420,14 @@ forge new my-nim -t nim
 
 ```text
 my-nim
+├── .forge
+│   └── check.json
 ├── .github
 │   ├── ISSUE_TEMPLATE
 │   │   └── bug_report.md
 │   ├── workflows
-│   │   └── ci.yml
+│   │   ├── ci.yml
+│   │   └── forge-check.yml
 │   ├── dependabot.yml
 │   └── pull_request_template.md
 ├── docs
@@ -1358,7 +1448,7 @@ my-nim
 ├── config.nims
 └── my_nim.nimble
 
-7 directories, 18 files
+8 directories, 20 files
 ```
 
 **Common commands:** `make test`, `make run`, `make check`
@@ -1373,11 +1463,14 @@ forge new my-odin -t odin
 
 ```text
 my-odin
+├── .forge
+│   └── check.json
 ├── .github
 │   ├── ISSUE_TEMPLATE
 │   │   └── bug_report.md
 │   ├── workflows
-│   │   └── ci.yml
+│   │   ├── ci.yml
+│   │   └── forge-check.yml
 │   ├── dependabot.yml
 │   └── pull_request_template.md
 ├── docs
@@ -1396,7 +1489,7 @@ my-odin
 ├── Makefile
 └── README.md
 
-7 directories, 16 files
+8 directories, 18 files
 ```
 
 **Common commands:** `make test`, `make run`, `make check`
@@ -1411,9 +1504,13 @@ forge new my-generic -t generic
 
 ```text
 my-generic
+├── .forge
+│   └── check.json
 ├── .github
 │   ├── ISSUE_TEMPLATE
 │   │   └── bug_report.md
+│   ├── workflows
+│   │   └── forge-check.yml
 │   ├── dependabot.yml
 │   └── pull_request_template.md
 ├── docs
@@ -1426,7 +1523,7 @@ my-generic
 ├── LICENSE
 └── README.md
 
-4 directories, 11 files
+6 directories, 13 files
 ```
 
 **Common commands:** (no Makefile)

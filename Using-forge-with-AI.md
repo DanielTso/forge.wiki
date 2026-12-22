@@ -13,15 +13,16 @@ Run `forge add agents` inside any project to write a project-tailored `AGENTS.md
 
 ## Run as an MCP server (`forge mcp`)
 
-`forge mcp` runs `forge` as a zero-dependency stdio [Model Context Protocol](https://modelcontextprotocol.io) server (JSON-RPC 2.0) exposing five native tools:
+`forge mcp` runs `forge` as a zero-dependency stdio [Model Context Protocol](https://modelcontextprotocol.io) server (JSON-RPC 2.0) exposing six native tools:
 
 | Tool | What it does |
 |---|---|
 | `list_types` | Lists all 32 project types, descriptions, and supported licenses |
 | `doctor` | Audits a project directory for missing components and outdated CI/Docker pins |
 | `new_project` | Scaffolds a new project with the same validation and safety checks as `forge new` |
-| `add_components` | Adds components (e.g. `ci`, `dockerfile`, `agents`, `release`, `demo`) to an existing directory |
+| `add_components` | Adds components (e.g. `ci`, `dockerfile`, `agents`, `release`, `demo`, `check`) to an existing directory |
 | `upgrade` | Checks or upgrades GitHub Actions, workflow tool versions, and Dockerfile base images |
+| `check` | Runs the `.forge/check.json` structure rules and reports new violations (`dir`, `base`, `all`) |
 
 Register it once in your agent:
 
@@ -76,6 +77,19 @@ Replace the words in CAPITALS.
 **Ship it**
 
 > Run make check. If anything fails, fix it. Then update CHANGELOG.md under "Unreleased" with what we built, commit everything, and show me the command to push to GitHub.
+
+## Keep it clean while you build
+
+`forge check` reads `.forge/check.json` and fails only on new problems: a file over 1000 lines that grew, code that imports a feature by a side door, or an import you forbade. Each feature folder (like `src/modules/trips`) exposes one entry file (`index.ts`, or `__init__.py` in Python), and code outside the folder should import only that file. By default only the files you changed are checked, and old problems show only with `forge check --all` and never block. `forge add check` adds the rules and a CI workflow.
+
+In Claude Code, a plugin runs the check after each file edit Claude makes (Edit, Write, MultiEdit), so Claude hears about a new problem while it is small:
+
+```text
+/plugin marketplace add DanielTso/forge
+/plugin install forge@forge
+```
+
+On Windows the hook runs in Git Bash, so `forge` must be on Git Bash's `PATH`. For a winget install, add `%LOCALAPPDATA%\Microsoft\WinGet\Links` to your Windows user `PATH` (Settings, then "Edit environment variables for your account"), then reopen Git Bash. If forge is not on Git Bash's `PATH`, the hook does nothing and says nothing. The 1000-line rule comes from [pstack](https://github.com/michael-denyer/pstack-claude)'s thermo-nuclear code-quality rubric (MIT, Lauren Tan and Michael Denyer).
 
 ## Tips
 

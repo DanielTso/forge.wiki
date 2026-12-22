@@ -18,7 +18,7 @@ internal/scaffold/
 │   │   └── dockerfile/<lang>/   # optional Dockerfiles rendered on demand
 │   └── licenses/          # MIT, Apache-2.0, BSD-3-Clause
 ├── types.go               # registry of all 32 project types
-├── components.go          # registry of all 15 `forge add` components
+├── components.go          # registry of all 16 `forge add` components
 ├── detect.go              # language detection for `forge add` / `forge doctor`
 ├── doctor.go              # read-only project health diagnostics
 ├── upgrade.go             # GitHub Actions, workflow tool, and Dockerfile upgrades
